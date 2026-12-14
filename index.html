@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>lolo: a magazine by Leonie Manola Liechti</title>
+  <meta name="description" content="The portfolio of Leonie Manola Liechti (Lolo), graffiti artist and IED Barcelona student, as a magazine you can flip through." />
+  <meta property="og:title" content="lolo: a magazine by Leonie Manola Liechti" />
+  <meta property="og:description" content="A portfolio you can flip through, page by page." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Courier+Prime&family=DotGothic16&family=Doto:wght@900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=29" />
+</head>
+<body>
+  <header class="top">
+    <a href="#" data-goto="0" class="me">✱ leonie manola liechti</a>
+    <nav aria-label="Magazine sections">
+      <a href="#" data-goto="0">home</a>
+      <a href="#" data-goto="4">about</a>
+      <a href="#" data-goto="10">art</a>
+      <a href="#" data-goto="11">projects</a>
+      <a href="#" data-goto="16">skills</a>
+      <a href="#" data-goto="17">video</a>
+      <a href="#" data-goto="20">contact</a>
+      <a href="https://instagram.com/leonie.manola" target="_blank" rel="noopener">instagram</a>
+      <a href="https://leonie-manola-art.com" target="_blank" rel="noopener" class="box">gallery ↗</a>
+    </nav>
+  </header>
+
+  <!-- Her name. "manola" slides along as you flip, and dragging it flips the magazine. -->
+  <h1 class="name" aria-label="Leonie Manola Liechti">
+    <span aria-hidden="true">leonie</span>
+    <span class="strip" id="strip"><span class="slide" id="slide" role="slider" tabindex="0" aria-label="Flip through the magazine" aria-valuemin="0">manola</span></span>
+    <span aria-hidden="true" class="last">liechti</span>
+  </h1>
+
+  <main>
+    <section class="stage" id="stage" aria-label="The magazine">
+      <div class="book-scale" id="bookScale"><div class="book" id="book"></div></div>
+    </section>
+    <div class="controls">
+      <button id="prev" aria-label="Previous page">← back</button>
+      <span id="folio" aria-live="polite">cover</span>
+      <button id="next" aria-label="Next page">next page →</button>
+    </div>
+
+    <section class="note" id="note">
+      <p>hi, i'm lolo. i paint my world in loud colours: walls, canvases and letters. when i'm not painting, i'm surfing or out riding horses. this is my portfolio. it's a magazine, so flip through it.</p>
+      <canvas id="pencil" aria-hidden="true"></canvas>
+    </section>
+    <div class="hint"><span>rub out the pencil: swipe over it</span><button id="scribble">scribble again</button></div>
+
+    <h2>open it anywhere</h2>
+    <section class="cards" id="cards"></section>
+  </main>
+
+  <footer>
+    <a class="big" href="https://leonie-manola-art.com" target="_blank" rel="noopener">see the paintings ↗</a>
+    <p><span>zürich, barcelona</span><span>© 2026 leonie manola liechti</span></p>
+  </footer>
+
+  <script src="js/content.js?v=29"></script>
+  <script src="js/flipbook.js?v=29"></script>
+  <script src="js/dive.js?v=29"></script>
+  <script src="js/page.js?v=29"></script>
+</body>
+</html>
