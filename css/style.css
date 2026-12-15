@@ -826,3 +826,52 @@ body:not(.on-rail) .stage { animation: book-in .8s cubic-bezier(.2,.7,.2,1) both
   .hang { scroll-snap-align: center; }
   .to-rail { left: 12px; top: 12px; }
 }
+
+/* ---------- the rail, made real: chrome, wire and daylight on a white wall ---------- */
+.rail-room { background:
+    linear-gradient(90deg, rgba(70,62,54,.075) 0, rgba(70,62,54,.03) 7.5%, transparent 7.6%),
+    radial-gradient(90% 70% at 72% 18%, #f7f6f3 0%, #efede9 45%, #e4e1dc 80%, #dcd8d2 100%); }
+.rail-room::after { content: ""; position: fixed; inset: 0; z-index: 9; pointer-events: none; opacity: .22; mix-blend-mode: multiply;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .48 0 0 0 0 .46 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.rail { padding-left: 0; padding-right: 0; }
+.rail .bar { left: 0; right: 0; height: 15px; border-radius: 8px;
+  background: linear-gradient(180deg, #4f5459 0%, #8e9499 9%, #dfe3e6 19%, #ffffff 25%, #eef0f1 29%, #a9aeb3 40%, #7b8086 52%, #9aa0a5 62%, #d6dadd 74%, #f4f5f6 80%, #9a9fa4 90%, #50555a 100%);
+  box-shadow: 0 1px 0 rgba(255,255,255,.5), 0 18px 9px -8px rgba(70,62,54,.16), 0 34px 26px -14px rgba(70,62,54,.12); }
+.rail .bar::before, .rail .bar::after { display: none; }
+.hangers { padding: 0 5vw; }
+
+/* the hangers turn a little away, like real ones on a rail */
+.mag { transform: perspective(1300px) rotateY(var(--ry, -20deg)); transform-origin: 50% 0; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.hang:nth-child(3n+2) { --ry: -14deg; }
+.hang:nth-child(3n) { --ry: -24deg; }
+.mag:hover, .mag:focus-visible { transform: perspective(1300px) rotateY(-3deg) translateY(-4px); }
+.hanger { filter: none; }
+.hanger path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.hanger .cast { stroke: rgba(60,52,44,.22); stroke-width: 3; transform: translate(7px, 11px); filter: blur(2.2px); }
+.hanger .wire { stroke: #868c92; stroke-width: 3.8; }
+.hanger .dark { stroke: rgba(30,34,38,.35); stroke-width: 1.2; transform: translate(.8px, 1.1px); }
+.hanger .shine { stroke: #fbfcfd; stroke-width: 1.1; transform: translate(-.5px, -.7px); }
+
+/* a magazine opened over the bar: the fold on top, the page edges on the side and the bottom */
+.thumb, .mag:hover .thumb, .mag:focus-visible .thumb { transform: none;
+  box-shadow: 1px 1px 0 #f6f4f0, 2px 2px 0 #d6d1c9, 3px 3px 0 #f4f2ed, 4px 4px 0 #cbc6be, 5px 5px 0 #f1eee8, 6px 6px 0 #c3beb6;
+  filter: drop-shadow(16px 20px 16px rgba(70,60,50,.2)) drop-shadow(3px 4px 3px rgba(70,60,50,.12)); }
+.thumb::before { content: ""; position: absolute; left: 0; right: -6px; top: -6px; height: 8px; border-radius: 7px 7px 0 0; z-index: -1;
+  background: linear-gradient(180deg, #c9c4bc, #f8f6f2 45%, #ddd8d0); }
+.thumb::after { background:
+  linear-gradient(180deg, rgba(0,0,0,.3), rgba(0,0,0,.06) 2.2%, transparent 5%),
+  linear-gradient(90deg, rgba(0,0,0,.14), transparent 9%, transparent 52%, rgba(255,255,255,.13) 63%, transparent 76%, rgba(0,0,0,.08)),
+  linear-gradient(160deg, rgba(255,255,255,.16), transparent 35%); }
+.thumb-in { filter: saturate(.9) contrast(.96) brightness(1.02); }
+.taken .thumb { transform: translateY(-40px) scale(1.18); }
+.cap { margin-top: 22px; }
+.rail .bar { top: calc(var(--tw) * .02); height: max(13px, calc(var(--tw) * .075)); }
+.hang { width: calc(var(--tw) * .9); transform-origin: 50% calc(var(--tw) * .05); }
+.hanger .cast { stroke: rgba(60,52,44,.3); stroke-width: 3.6; }
+.rail-room { background:
+    linear-gradient(90deg, rgba(70,62,54,.06) 0, rgba(70,62,54,.025) 7.5%, transparent 7.6%),
+    radial-gradient(95% 75% at 70% 16%, #fbfaf8 0%, #f3f2ef 45%, #e9e7e2 82%, #e1ded8 100%); }
+@media (max-width: 760px) {
+  .hang { width: calc(var(--tw) * 1.1); }
+  .hangers { padding: 0 calc(50vw - var(--tw) * .55); }
+}

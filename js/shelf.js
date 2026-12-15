@@ -10,7 +10,10 @@ const SHELF = (() => {
 
   // a wire hanger: the hook, the shoulders and the bar the magazine is folded over
   const HANGER = `<svg class="hanger" viewBox="0 0 260 130" aria-hidden="true">
-    <path class="wire" d="M131 4 C143 4 147 18 137 25 C131 29 130 33 130 40 L16 114 C6 120 10 126 20 126 L240 126 C250 126 254 120 244 114 L130 40"/></svg>`;
+    <path class="cast" d="M118 12 C118 -2 146 -2 145 13 C144 24 131 26 130 36 L130 40 L16 114 C6 120 10 126 20 126 L240 126 C250 126 254 120 244 114 L130 40"/>
+    <path class="wire" d="M118 12 C118 -2 146 -2 145 13 C144 24 131 26 130 36 L130 40 L16 114 C6 120 10 126 20 126 L240 126 C250 126 254 120 244 114 L130 40"/>
+    <path class="dark" d="M118 12 C118 -2 146 -2 145 13 C144 24 131 26 130 36 L130 40 L16 114 C6 120 10 126 20 126 L240 126 C250 126 254 120 244 114 L130 40"/>
+    <path class="shine" d="M118 12 C118 -2 146 -2 145 13 C144 24 131 26 130 36 L130 40 L16 114 C6 120 10 126 20 126 L240 126 C250 126 254 120 244 114 L130 40"/></svg>`;
 
   list.innerHTML = MAGS.map((m, i) => `<li class="hang c-${m.key}" style="--i:${i}">
       <button class="mag" data-mag="${m.key}" aria-label="Open the magazine: ${m.name}">
@@ -24,7 +27,7 @@ const SHELF = (() => {
   function fit() {
     const phone = innerWidth < 760;
     const w = phone ? Math.min(innerWidth * 0.62, 260)
-      : Math.max(120, Math.min(240, (innerWidth * 0.92 - 40) / 6.3, (innerHeight - 270) / 2.05));
+      : Math.max(120, Math.min(240, (innerWidth * 0.9 - 40) / 5.75, (innerHeight - 270) / 2.05));
     document.documentElement.style.setProperty("--tw", w + "px");
     document.documentElement.style.setProperty("--ts", (w / 600).toFixed(4));
   }
