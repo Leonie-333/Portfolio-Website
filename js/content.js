@@ -14,7 +14,7 @@ const INSTAGRAM = "leonie.manola";
    Slide pictures live in assets/img/projects/<folder>/, PDFs in papers/. */
 const PROJECTS = [
   {
-    no: "01", tone: "pink", label: "Street Art Gràcia",
+    no: "01", theme: "gracia", label: "Street Art Gràcia",
     title: "Letters from Juliet",
     dek: "How can street art bring a neighbourhood and its design school closer together? I asked the people of Gràcia, young and old.",
     meta: [["Course", "Social Science and Design Thinking"], ["Place", "Gràcia, Barcelona"], ["Date", "May 2026"]],
@@ -25,7 +25,6 @@ const PROJECTS = [
     story: [
       ["Research", "I interviewed locals and students. Most of them, young and old, did not really know what street art is about or what it can give a neighbourhood. Older residents thought of the graffiti that damages their homes. What everyone shared: sitting in the sun, and walking to the plazas to meet friends. And hardly anyone had heard of IED."],
       ["The idea", "In Verona, people from all over the world write letters to Juliet, and the Secretaries of Juliet write back. I turned that into posters: small motivational letters on the walls of Gràcia, a reason to stop for a minute, take a breath and be in the moment. The posters also invite the neighbourhood to art events organised by the students."],
-      ["What came of it", "A storyboard, prototypes tested on the wall, the poster series and exhibitions with IED. Next: a street art and graffiti club, and an events club for IED students."],
     ],
     quote: "Street art gives a voice to the unheard and a way to give something back to Gràcia.",
     opener: { src: "assets/img/projects/gracia/opener.jpg", pos: "50% 50%", alt: "The Letters for Juliet poster on a stone wall in Gràcia" },
@@ -38,7 +37,7 @@ const PROJECTS = [
     file: "papers/street-art-gracia.pdf", pages: 15,
   },
   {
-    no: "02", tone: "blue", label: "Innovation and Marketing",
+    no: "02", theme: "innov", label: "Innovation and Marketing",
     title: "Nude Project × Ganni",
     dek: "Two fashion brands, two ways to innovate: a store that feels like a home, and a polyester made from old clothes.",
     meta: [["Course", "Innovation and Marketing"], ["Brands", "Nude Project, Ganni"], ["Date", "January 2026"]],
@@ -47,7 +46,6 @@ const PROJECTS = [
       "Ganni, from Copenhagen, signed an agreement in 2025 for cycora, a polyester made entirely from discarded clothes. It replaces over a fifth of the brand's virgin and bottle-recycled polyester.",
     ],
     story: [
-      ["The analysis", "For each brand I looked at what pushed it to innovate, placed the innovation in Larry Keeley's ten types, compared the business model before and after, and weighed the risks. Berlin is an adjacent innovation. Cycora is disruptive, even radical: 98% of recycled polyester comes from plastic bottles, a one-way cycle that ends in landfill."],
       ["My verdict", "The most impressive is Nude Project's store, because it puts community first and selling second. But Nude Project already markets itself through it, while Ganni's customers mostly don't know cycora exists."],
       ["The marketing plan", "So the plan is for Ganni: 30% more awareness of cycora and 5% more sales in six months. Two personas, Emma, a law student in Barcelona, and Giuliano, a football player of 20. The four Ps, strategies for awareness, acquisition, service and loyalty, and a timetable for the year."],
     ],
@@ -62,7 +60,7 @@ const PROJECTS = [
     file: "papers/innovation-marketing.pdf", pages: 47,
   },
   {
-    no: "03", tone: "pink", label: "Technology Evolution",
+    no: "03", theme: "on", label: "Technology Evolution",
     title: "On, the next run",
     dek: "Where does the Swiss running shoe go next? From simple protection to smart insoles, a map of what's coming for On.",
     meta: [["Course", "Technology Evolution"], ["Brand", "On, Zürich"], ["Method", "Signals and mapping"]],
@@ -84,7 +82,7 @@ const PROJECTS = [
     file: "papers/technology-evolution-on.pdf", pages: 17,
   },
   {
-    no: "04", tone: "blue", label: "Digital Marketing",
+    no: "04", theme: "adidas", label: "Digital Marketing",
     title: "Adidas, think smaller",
     dek: "One of the biggest followings in fashion and 38 million visitors. So why does Adidas feel so far away?",
     meta: [["Course", "Digital Marketing"], ["Brand", "Adidas"], ["Date", "January 2026"]],
@@ -128,32 +126,108 @@ const DIVES = [
   { src: "assets/img/art/free-spirit.jpg", name: "Free Spirit.", x: 0.475, y: 0.36, art: true },
 ];
 
+/* ---- Motifs from the presentations ---- */
+const burst = (n, r1, r2, cls = "burst") => {
+  const pts = [];
+  for (let i = 0; i < n * 2; i++) {
+    const r = i % 2 ? r2 : r1, a = (Math.PI * i) / n - Math.PI / 2;
+    pts.push(`${(50 + r * Math.cos(a)).toFixed(1)},${(50 + r * Math.sin(a)).toFixed(1)}`);
+  }
+  return `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true"><polygon points="${pts.join(" ")}"/></svg>`;
+};
+const STAR = `<svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6 L62 38 L96 40 L69 60 L79 94 L50 74 L21 94 L31 60 L4 40 L38 38 Z"/></svg>`;
+const BOLT = `<svg class="bolt" viewBox="0 0 60 100" aria-hidden="true"><path d="M38 2 L8 56 L28 56 L18 98 L54 36 L33 36 Z"/></svg>`;
+const FLOWER = `<svg class="flower" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="27" r="25"/><circle cx="50" cy="73" r="25"/><circle cx="27" cy="50" r="25"/><circle cx="73" cy="50" r="25"/><text x="50" y="66" text-anchor="middle">*</text></svg>`;
+const EYE = `<svg class="eye" viewBox="0 0 100 60" aria-hidden="true"><path d="M3 30 Q50 -14 97 30 Q50 74 3 30 Z"/><circle cx="50" cy="30" r="15"/><circle cx="55" cy="25" r="4"/></svg>`;
+const QUOTE = `<span class="qm" aria-hidden="true">«</span>`;
+const TICKER = (t) => `<div class="ticker" aria-hidden="true"><span>${(t + " ").repeat(8)}</span><span>${(t + " ").repeat(8)}</span></div>`;
+const BARCODE = `<div class="barcode" aria-hidden="true"></div>`;
+/* cut-out letters, as in the Adidas presentation */
+let rn = 0;
+const ransom = (t) => t.split(" ").map((w) => `<span class="w">${[...w].map((c) => `<i class="r${(rn++ * 7 + c.charCodeAt(0)) % 5}">${c}</i>`).join("")}</span>`).join(" ");
+
+/* ---- Something to play with, one per project ---- */
+const PLAY = {
+  gracia: `<div class="play letters" data-i="0">
+      <div class="box"><b>Letters<br/><small>for</small><br/>Juliet</b><span class="slot"></span></div>
+      <button class="pull-letter" data-play="letter">Pull a letter ✉</button>
+      <div class="letter" aria-live="polite"><small>Dear passer-by,</small><p>Press the button. Juliet has written you something.</p></div>
+      <template>This is your moment.|Stop for a minute. Look up.|Sit in the sun with someone today.|Your wild and free.|Say hello to a neighbour.|This is your letter. This is for you.|Take a breath. Gràcia is beautiful.</template>
+    </div>`,
+  innov: `<div class="play loop" data-mode="bottle">
+      <div class="lab">How polyester moves</div>
+      <div class="switch" role="group" aria-label="Choose a polyester">
+        <button data-play="loop" data-mode="bottle" aria-pressed="true">From bottles</button><button data-play="loop" data-mode="cycora" aria-pressed="false">Cycora</button>
+      </div>
+      <svg class="road" viewBox="0 0 520 150" aria-hidden="true">
+        <g class="oneway"><path class="track" d="M30 75 H490"/><path class="flow" d="M30 75 H490"/>
+          <circle cx="40" cy="75" r="26"/><circle cx="260" cy="75" r="26"/><circle class="end" cx="480" cy="75" r="26"/>
+          <text x="40" y="128">bottle</text><text x="260" y="128">shirt</text><text x="480" y="128">landfill</text></g>
+        <g class="circle"><ellipse class="track" cx="260" cy="75" rx="200" ry="52"/><ellipse class="flow" cx="260" cy="75" rx="200" ry="52"/>
+          <circle cx="60" cy="75" r="22"/><circle cx="260" cy="23" r="22"/><circle cx="460" cy="75" r="22"/><circle cx="260" cy="127" r="22"/>
+          <text x="60" y="117">old clothes</text><text x="260" y="62">cycora</text><text x="460" y="117">new shirt</text><text x="260" y="148">again</text></g>
+      </svg>
+      <p class="say" data-bottle="98% of recycled polyester comes from plastic bottles. Once it is a shirt, it can't be recycled again: a one-way cycle that ends in landfill." data-cycora="Cycora is made from old clothes and can become clothes again and again. A closed loop, and why I wrote the marketing plan for Ganni.">98% of recycled polyester comes from plastic bottles. Once it is a shirt, it can't be recycled again: a one-way cycle that ends in landfill.</p>
+    </div>`,
+  on: `<div class="play eras" data-i="0">
+      <div class="lab">Shoe industry evolution</div>
+      <div class="steps" role="group" aria-label="Choose an era">
+        <button data-play="era" data-i="0" aria-pressed="true">Then</button><button data-play="era" data-i="1" aria-pressed="false">1900s</button><button data-play="era" data-i="2" aria-pressed="false">1980s</button><button data-play="era" data-i="3" aria-pressed="false">Next</button>
+      </div>
+      <div class="bar"><i></i></div>
+      <p class="say" aria-live="polite">A barrier against the ground. Footwear began as protection.</p>
+      <template>A barrier against the ground. Footwear began as protection.|Specialisation: shoes for running, basketball and tennis, made of synthetic materials.|Global brands, e-commerce and data. Then mass production.|Smart insoles, 3D-scanned fit, footprints under 3 kg and wearable robotics. Where On can lead.</template>
+    </div>`,
+  adidas: `<div class="play stripes" data-i="-1">
+      <div class="lab">Three stripes, three ideas. Click one.</div>
+      <div class="three">
+        <button data-play="stripe" data-i="0" aria-pressed="false"><span>1</span></button><button data-play="stripe" data-i="1" aria-pressed="false"><span>2</span></button><button data-play="stripe" data-i="2" aria-pressed="false"><span>3</span></button>
+      </div>
+      <p class="say" aria-live="polite">Three ways for Adidas to think smaller.</p>
+      <template>Show the makers: the designers, creatives and people who make the shoes.|Go small: niche communities that talk to the brand every day, not just fans.|Work with young creators, and spend less on perfect ads.</template>
+    </div>`,
+};
+
+/* the decorations that sit on each of the four pages */
+const DECO = {
+  gracia: [`<div class="t-head"><span>Street</span><span>Art</span><span>Gràcia</span></div>`, STAR + BOLT, STAR, BOLT],
+  innov: [`<div class="t-head"><span>Innovation /</span><span>Marketing</span></div>`, FLOWER + EYE, "", burst(24, 48, 30, "sun")],
+  on: [TICKER("TECHNOLOGY EVOLUTION"), TICKER("TECHNOLOGY EVOLUTION") + burst(12, 48, 22), burst(12, 48, 22), burst(12, 48, 22) + burst(10, 48, 24, "burst two")],
+  adidas: [`<div class="t-head">${ransom("Think smaller")}</div>`, BARCODE + `<div class="redline"></div>`, "", BARCODE],
+};
+
 /* the four pages of one project, starting on a left-hand page */
 const feature = (k, n) => {
-  const p = PROJECTS[k];
+  const p = PROJECTS[k], t = p.theme, d = DECO[t];
+  const title = t === "adidas" ? ransom(p.title) : p.title;
   return [
-    `<div class="pg photo opener">
+    `<div class="pg photo opener t-${t}">
       <img class="full" src="${p.opener.src}" style="object-position:${p.opener.pos}" alt="${p.opener.alt}" draggable="false" />
+      ${d[0]}
       <div class="big-no">${p.no}</div>
       ${num(n, p.label)}
     </div>`,
-    `<div class="pg flow feat ${p.tone}">
+    `<div class="pg flow feat t-${t}">
+      ${d[1]}
       <div class="lab kick"><span>The work</span><span>${p.no} / 04</span></div>
       <div class="lab what">${p.label}</div>
-      <h3>${p.title}</h3>
+      <h3>${title}</h3>
       <p class="dek">${p.dek}</p>
       <dl class="meta">${p.meta.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>
-      <div class="cols lead"><h4>The brief</h4>${p.brief.map((x) => `<p>${x}</p>`).join("")}</div>
+      <div class="cols lead tap" data-pop="sec" role="button" tabindex="0" aria-label="Read the brief"><h4>The brief</h4>${p.brief.map((x) => `<p>${x}</p>`).join("")}</div>
       ${num(n + 1, p.label)}
     </div>`,
-    `<div class="pg flow story ${p.tone}">
-      <blockquote class="pull">‘${p.quote}’</blockquote>
-      <div class="cols">${p.story.map(([h, t]) => `<h4>${h}</h4><p>${t}</p>`).join("")}</div>
+    `<div class="pg flow story t-${t}">
+      ${d[2]}
+      <blockquote class="pull tap" data-pop="quote" role="button" tabindex="0">${t === "innov" ? QUOTE : ""}‘${p.quote}’</blockquote>
+      <div class="cols">${p.story.map(([h, x]) => `<div class="sec tap" data-pop="sec" role="button" tabindex="0" aria-label="Read: ${h}"><h4>${h}</h4><p>${x}</p></div>`).join("")}</div>
+      ${PLAY[t]}
       ${num(n + 2, p.label)}
     </div>`,
-    `<div class="pg flow plates ${p.tone}">
+    `<div class="pg flow plates t-${t}">
+      ${d[3]}
       <div class="lab">From the presentation</div>
-      <div class="grid">${p.slides.map(([src, cap], i) => `<figure><img src="${src}" alt="${cap}" draggable="false" /><figcaption><b>${i + 1}</b>${cap}</figcaption></figure>`).join("")}</div>
+      <div class="grid">${p.slides.map(([src, cap], i) => `<figure class="tap" data-pop="slide" role="button" tabindex="0" aria-label="Open slide: ${cap}"><img src="${src}" alt="${cap}" draggable="false" /><figcaption><b>${i + 1}</b>${cap}</figcaption></figure>`).join("")}</div>
       <div class="pdf">${link(p.file, "Open the presentation ↗", "go")}<span class="lab">PDF, ${p.pages} pages</span></div>
       ${num(n + 3, p.label)}
     </div>`,
@@ -190,20 +264,17 @@ const SIGNATURE = `<svg class="sign" viewBox="0 -10 578 357" fill="none" stroke=
    Odd numbers are left-hand pages, even numbers right-hand pages.
    Keep the total number of pages even.                          */
 const PAGES = [
-  /* 0: cover */
-  `<div class="pg photo cover">
-    <img class="full" src="assets/img/horses.jpg" alt="A row of horses at a fence under a cloudy sky" draggable="false" />
-    <div class="shade"></div>
-    <div class="lab top"><span>Issue No. 1</span><span>The portfolio of Leonie Manola Liechti</span><span>Winter 2026</span></div>
-    <h2 class="mast">LOLO</h2>
-    <ul class="side">
-      <li><b>Street art</b><b class="hl">for Gràcia</b></li>
-      <li><b>Ganni's fabric</b><b class="hl">for the future</b></li>
-      <li><b>On,</b><b class="hl">the next run</b></li>
-      <li><b>Adidas,</b><b class="hl">think smaller</b></li>
+  /* 0: cover: the graffiti leopard as a poster. Move the mouse over it. */
+  `<div class="pg cover poster">
+    <div class="ovals" aria-hidden="true"><i></i><i></i></div>
+    <img class="cat" src="assets/img/leopard-cut.png" alt="Graffiti stencil of a roaring leopard" draggable="false" />
+    <div class="grain" aria-hidden="true"></div>
+    <div class="lab top"><span>Issue No. 1</span><span>Leonie Manola Liechti</span><span>Winter 2026</span></div>
+    <ul class="lines-c">
+      <li><b>Four projects</b> from IED Barcelona</li>
+      <li>Street art for Gràcia</li><li>Ganni's fabric for the future</li><li>On, the next run</li><li>Adidas, think smaller</li>
     </ul>
-    <p class="main"><b>Four projects</b><b class="hl">from IED</b><b class="hl">Barcelona</b><span>Business design, one project at a time</span></p>
-    ${SIGNATURE}
+    <h2 class="word">lolo</h2>
   </div>`,
 
   /* 1: the eye, with the sentence over it */
@@ -275,8 +346,7 @@ const PAGES = [
     <div class="lab">Skills</div>
     <h2>Methods<br/>and tools</h2>
     <ul class="methods">
-      <li>Design thinking</li><li>Interviews and field research</li><li>Business Model Canvas</li>
-      <li>Personas and segmentation</li><li>Trends and signals</li><li>Marketing plans and the four Ps</li>
+      <li class="tap" data-pop="method" data-text="Start with people: listen, define the problem, sketch, test on the street and improve. That is how Letters from Juliet came about." role="button" tabindex="0">Design thinking <span aria-hidden="true">+</span></li><li class="tap" data-pop="method" data-text="Talking to locals and students in Gràcia, young and old, to find out what they really think of street art." role="button" tabindex="0">Interviews and field research <span aria-hidden="true">+</span></li><li class="tap" data-pop="method" data-text="Nine boxes that show how a brand creates value. I drew them before and after the innovation for Nude Project and Ganni, and for On and Adidas." role="button" tabindex="0">Business Model Canvas <span aria-hidden="true">+</span></li><li class="tap" data-pop="method" data-text="Emma, the law student, and Giuliano, the football player, for Ganni; the fashionista and the performance athlete for Adidas." role="button" tabindex="0">Personas and segmentation <span aria-hidden="true">+</span></li><li class="tap" data-pop="method" data-text="Signals from inside and outside an industry, mapped by time horizon. Smart insoles, 3D scans and running clubs for On." role="button" tabindex="0">Trends and signals <span aria-hidden="true">+</span></li><li class="tap" data-pop="method" data-text="Objectives, product, price, place and promotion, strategies for awareness, acquisition, service and loyalty, and a timetable. Written for Ganni's cycora." role="button" tabindex="0">Marketing plans and the four Ps <span aria-hidden="true">+</span></li>
     </ul>
     <ul class="apps">
       ${app("figma", "Figma", "the favourite")}

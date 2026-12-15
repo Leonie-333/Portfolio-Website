@@ -214,7 +214,7 @@ const BOOK = (() => {
   /* ---------- Drag, tap or click a page ---------- */
   let drag = null;
   book.addEventListener("pointerdown", (e) => {
-    if (running || drag || e.button > 0 || e.target.closest("a, button:not(.corner), video, [data-goto]")) return;
+    if (running || drag || e.button > 0 || e.target.closest("a, button:not(.corner), video, [data-goto], [data-pop]")) return;
     const r = scaler.getBoundingClientRect(), S = r.width / width();
     const shift = single ? 0 : current === 0 ? -PW / 2 : current === leaves.length ? PW / 2 : 0;
     const x = (e.clientX - r.left) / S - shift;               // on the book, without its slide
@@ -244,6 +244,7 @@ const BOOK = (() => {
     const k = Math.max(0, Math.min(1, (-dx * drag.dir) / (PW * scale * (single ? 1 : 1.6))));
     bend(drag.dir > 0 ? k : 1 - k);
   });
+  let lastTap = { t: 0, x: 0, y: 0 };
   async function release(e) {
     if (!drag || e.pointerId !== drag.id) return;
     const d = drag;
@@ -266,7 +267,10 @@ const BOOK = (() => {
       else if (words && e.pointerType === "touch" && !words.classList.contains("on")) {
         book.querySelectorAll(".s.on").forEach((s) => s.classList.remove("on"));
         words.classList.add("on");                                    // phones: a tap marks the sentence
-      } else closer(true, e.clientX, e.clientY);                      // look closer
+      } else if (e.timeStamp - lastTap.t < 420 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 30) {
+        lastTap.t = 0;
+        closer(true, e.clientX, e.clientY);                           // a double click looks closer
+      } else lastTap = { t: e.timeStamp, x: e.clientX, y: e.clientY };
       return;
     }
     running = true;
@@ -283,7 +287,7 @@ const BOOK = (() => {
 
   /* ---------- Keys and links inside the magazine ---------- */
   addEventListener("keydown", (e) => {
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.metaKey || e.ctrlKey || e.altKey || document.querySelector("dialog[open]")) return;
     if (e.key === "ArrowRight" || e.key === "PageDown") turn(1);
     if (e.key === "ArrowLeft" || e.key === "PageUp") turn(-1);
     if (e.key === "Home") goLeaf(0);
