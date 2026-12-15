@@ -43,8 +43,9 @@
   function openBox(el) {
     const kind = el.dataset.pop;
     if (kind === "sec") {
-      const h = el.querySelector("h4").textContent;
-      const ps = [...el.querySelectorAll("p")].map((p) => `<p>${esc(p.textContent)}</p>`).join("");
+      const h = el.dataset.title || el.querySelector("h4").textContent;
+      const full = el.querySelectorAll("p.full");
+      const ps = [...(full.length ? full : el.querySelectorAll("p"))].map((p) => `<p>${esc(p.textContent)}</p>`).join("");
       show(el, `<h3>${esc(h)}</h3>${ps}`);
     }
     if (kind === "quote") show(el, `<blockquote>${esc(el.textContent.replace(/^«/, "").trim())}</blockquote>`, "is-quote");
@@ -52,6 +53,7 @@
       const img = el.querySelector("img"), cap = el.querySelector("figcaption").textContent.replace(/^\d+/, "");
       show(el, `<img src="${img.src}" alt="${esc(img.alt)}" /><p class="cap">${esc(cap)}</p>`, "is-slide");
     }
+    if (kind === "kpi") show(el, `<div class="kpi-big">${el.querySelector("b").innerHTML}</div><h3>${esc(el.querySelector("span").textContent)}</h3><p>${esc(el.dataset.more)}</p>`, "is-kpi");
     if (kind === "method") show(el, `<h3>${esc(el.firstChild.textContent.trim())}</h3><p>${esc(el.dataset.text)}</p>`);
   }
 
@@ -63,6 +65,19 @@
     if (!btn) return;
     const play = btn.closest(".play"), kind = btn.dataset.play;
 
+    if (kind === "sound") {                        // the gallery video, with its music
+      const v = btn.closest(".g-hero").querySelector("video");
+      v.muted = !v.muted;
+      if (!v.muted) v.play().catch(() => {});
+      btn.setAttribute("aria-pressed", !v.muted);
+      btn.querySelector("span").textContent = v.muted ? "Sound off" : "Now playing · sound on";
+      return;
+    }
+    if (kind === "cat") {                          // filter the paintings, as on the art website
+      btn.closest(".gal-r").dataset.cat = btn.dataset.cat;
+      press(btn.parentNode, btn);
+      return;
+    }
     if (kind === "letter") {                       // Juliet writes back
       const list = words(play), i = (+play.dataset.i || 0) % list.length;
       play.dataset.i = i + 1;
@@ -92,6 +107,15 @@
   document.addEventListener("keydown", (e) => {
     if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("[data-pop]")) { e.preventDefault(); openBox(e.target); }
   });
+
+  /* ---------- videos play only while their page is open ---------- */
+  setInterval(() => {
+    document.querySelectorAll("#book video").forEach((v) => {
+      const open = v.closest(".live") && !v.closest(".bender, .strip");
+      if (open && v.paused) { v.preload = "auto"; v.play().catch(() => {}); }
+      if (!open && !v.paused) { v.pause(); v.muted = true; const b = v.parentNode.querySelector(".g-sound"); if (b) { b.setAttribute("aria-pressed", false); b.querySelector("span").textContent = "Sound off"; } }
+    });
+  }, 400);
 
   /* ---------- a ripple wherever the magazine is touched ---------- */
   addEventListener("pointerdown", (e) => {

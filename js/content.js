@@ -10,12 +10,25 @@ const INSTAGRAM = "leonie.manola";
 /* ---- The four projects ---------------------------------
    Each one is a feature of four pages:
    1. a big picture   2. title, intro and the brief
-   3. the story, with a quote   4. slides from the presentation and the PDF.
+   3. the story, with a quote   4. key indicators, what I found out, and the PDF.
    Slide pictures live in assets/img/projects/<folder>/, PDFs in papers/. */
 const PROJECTS = [
   {
     no: "01", theme: "gracia", label: "Street Art Gràcia",
     title: "Letters from Juliet",
+    kpis: [
+      ["1–2", "people who knew IED", "Of everyone I interviewed in Gràcia, only one or two had ever heard of IED. That shocked me, and it made the brief clear: the idea has to make IED visible."],
+      ["2", "groups, different needs", "Elderly residents and a large student population. What students enjoy often isn't what older neighbours want, least of all art in public."],
+      ["100", "years of letters to Juliet", "For about a century, people from all over the world have written to Juliet in Verona, and the Juliet Club writes back. The idea behind the posters."],
+      ["10", "collections get a show", "Students told me only the ten best fashion collections get shown at the usual events. They need new places to show their work."]],
+    finds: [
+      ["Street art is misunderstood", "Most people, young and old, did not know what street art is about or what it can give a neighbourhood."],
+      ["Graffiti is the fear", "Older residents connect street art with the graffiti that damages their homes."],
+      ["The sun brings everyone together", "Everyone loves sitting in the sun and walking to the plazas to meet friends. That is where the posters go."],
+      ["Nobody knows IED", "So the question became: how might we introduce locals and students to street art, and to IED, in a way that lifts their day?"]],
+    glance: [["Challenge", "Street art that young and old in Gràcia both read as art."], ["What I did", "Interviews with neighbours, then posters of small letters, like the letters to Juliet in Verona."], ["Outcome", "Posters as temporary street art, and art events with IED."]],
+    facts: [["2", "generations, one wall"], ["1", "idea from Verona"], ["15", "pages of presentation"]],
+    short: ["Few knew what street art can give a neighbourhood. Everyone loved the sun and the plazas.", "Letters for Juliet as posters: stop, breathe, and come to the students' art events."],
     dek: "How can street art bring a neighbourhood and its design school closer together? I asked the people of Gràcia, young and old.",
     meta: [["Course", "Social Science and Design Thinking"], ["Place", "Gràcia, Barcelona"], ["Date", "May 2026"]],
     brief: [
@@ -28,17 +41,26 @@ const PROJECTS = [
     ],
     quote: "Street art gives a voice to the unheard and a way to give something back to Gràcia.",
     opener: { src: "assets/img/projects/gracia/opener.jpg", pos: "50% 50%", alt: "The Letters for Juliet poster on a stone wall in Gràcia" },
-    slides: [
-      ["assets/img/projects/gracia/11.jpg", "The project: posters as temporary street art"],
-      ["assets/img/projects/gracia/09.jpg", "Storyboard"],
-      ["assets/img/projects/gracia/13.jpg", "Testing on the wall"],
-      ["assets/img/projects/gracia/12.jpg", "Art exhibitions with IED"],
-    ],
     file: "papers/street-art-gracia.pdf", pages: 15,
   },
   {
     no: "02", theme: "innov", label: "Innovation and Marketing",
     title: "Nude Project × Ganni",
+    kpis: [
+      ["€600", "to start Nude Project", "Two founders started Nude Project in Barcelona in 2019 with 600 euros, and grew it through social media."],
+      ["$30M+", "Nude Project revenue", "From 600 euros to over 30 million dollars in revenue, without giving up the community feel."],
+      ["98%", "of recycled polyester is bottles", "Most recycled polyester comes from plastic bottles. Once it is a shirt it can't be recycled again: a one-way cycle."],
+      ["20%+", "of Ganni's polyester replaced", "With the cycora agreement of January 2025, Ganni replaces over a fifth of its virgin and bottle-recycled polyester with fibre made from old clothes."],
+      ["1%", "cycora in Ganni today", "Cycora is still only about 1% of what Ganni uses. If more people buy it, Ganni can make more of it."],
+      ["+30%", "awareness goal in 6 months", "My marketing plan: 30% more awareness of cycora and 5% more cycora sales in six months, and 600 new customers in the next quarter."]],
+    finds: [
+      ["A store like a home", "Nude Project's Berlin store has a piano, an arcade machine and a photobooth. Customers are guests. Its Dutch store, without them, is just a nice interior."],
+      ["Bottles are a dead end", "Recycled polyester from bottles only goes one way. Cycora turns clothes into clothes, again and again."],
+      ["A great idea nobody knows", "Ganni's customers mostly don't know cycora exists. That gap is what my marketing plan closes."],
+      ["Loyalty grows production", "Exclusive offers for subscribers bring people back, and more demand lets Ganni grow cycora beyond 1%."]],
+    glance: [["Challenge", "Compare two fashion brands that innovate in very different ways."], ["What I did", "Business models before and after, a verdict, and a marketing plan."], ["Outcome", "A six-month plan to make Ganni's cycora known."]],
+    facts: [["€600", "to start, in 2019"], ["$30M+", "revenue by 2023"], ["+30%", "awareness goal for cycora"]],
+    short: ["Nude Project's store wins: community first, selling second. But cycora is the one nobody knows.", "For Ganni: 30% more awareness and 5% more sales in six months, for two personas."],
     dek: "Two fashion brands, two ways to innovate: a store that feels like a home, and a polyester made from old clothes.",
     meta: [["Course", "Innovation and Marketing"], ["Brands", "Nude Project, Ganni"], ["Date", "January 2026"]],
     brief: [
@@ -51,17 +73,24 @@ const PROJECTS = [
     ],
     quote: "Customers are not shoppers. They are guests.",
     opener: { src: "assets/img/projects/innovation/opener.jpg", pos: "50% 50%", alt: "A roaring leopard, from the cover of the presentation" },
-    slides: [
-      ["assets/img/projects/innovation/17.jpg", "Cycora, the polyester made from old clothes"],
-      ["assets/img/projects/innovation/15.jpg", "Recycled does not mean it helps"],
-      ["assets/img/projects/innovation/29.jpg", "Target persona"],
-      ["assets/img/projects/innovation/36.jpg", "Timetable for the plan"],
-    ],
     file: "papers/innovation-marketing.pdf", pages: 47,
   },
   {
     no: "03", theme: "on", label: "Technology Evolution",
     title: "On, the next run",
+    kpis: [
+      ["4", "eras of the shoe", "Protection, then specialisation in the 20th century, then global brands and mass production from the eighties, and next: smart, personal shoes."],
+      ["&lt;3 kg", "carbon footprint per shoe", "Brands now work with programmes to make shoes with the lowest possible footprint, under 3 kg of carbon. A chance for On."],
+      ["5", "findings, 5 opportunities", "Five signals of change became five opportunities for On, mapped by time horizon."],
+      ["10", "types of innovation", "I placed every finding on the ten types of innovation, to show where On can change: product, process, marketing or experience."]],
+    finds: [
+      ["Better fabrics", "Adidas turns ocean plastic into fabric for its shoes. On can make its fabrics more sustainable too."],
+      ["A shoe under 3 kg", "Brands collaborate to make shoes with the lowest possible carbon footprint: a whole new product line for On."],
+      ["Wearable robotics", "Powered shoes boost running and walking for everyday people. It would take On's products to a new level."],
+      ["Running clubs", "Running clubs and social runs are where brands meet their people. A new way for On to market itself."]],
+    glance: [["Challenge", "Where does the Swiss running shoe brand go next?"], ["What I did", "The shoe's history, signals of change, and a map by time horizon."], ["Outcome", "Five opportunities for On."]],
+    facts: [["4", "eras of the shoe"], ["5", "opportunities for On"], ["&lt;3 kg", "footprint goal"]],
+    short: ["3D-scanned fit, carbon as a performance number, smart insoles, AI that shapes what we buy.", "Greener fabrics, a smaller footprint, powered shoes, running clubs and printed midsoles."],
     dek: "Where does the Swiss running shoe go next? From simple protection to smart insoles, a map of what's coming for On.",
     meta: [["Course", "Technology Evolution"], ["Brand", "On, Zürich"], ["Method", "Signals and mapping"]],
     brief: [
@@ -73,17 +102,26 @@ const PROJECTS = [
     ],
     quote: "Room for improvement is not a weakness. It is a chance to change how the industry thinks.",
     opener: { src: "assets/img/projects/on/opener.jpg", pos: "50% 50%", alt: "A runner at dusk, the cover of the On presentation" },
-    slides: [
-      ["assets/img/projects/on/11.jpg", "Opportunities for On"],
-      ["assets/img/projects/on/07.jpg", "Signals"],
-      ["assets/img/projects/on/12.jpg", "Mapping"],
-      ["assets/img/projects/on/05.jpg", "Shoe industry evolution"],
-    ],
     file: "papers/technology-evolution-on.pdf", pages: 17,
   },
   {
     no: "04", theme: "adidas", label: "Digital Marketing",
     title: "Adidas, think smaller",
+    kpis: [
+      ["38.98M", "US visitors, Nov 2025", "Adidas had 38.98 million website visitors in the US in November 2025, and 28.61 million in December."],
+      ["68.6%", "visits from mobile", "Most visits come from phones: 68.57% mobile against 30.43% desktop."],
+      ["46.2%", "bounce rate", "Visitors stay about 6 minutes, but nearly half leave without doing anything else."],
+      ["1.4%", "complete a purchase", "Of registered users, 94% don't engage. Only 6% add something to the cart, and of those only 1.4% buy."],
+      ["+12%", "revenue growth", "Revenue grew from $21.47 billion in 2023 to $23.68 billion in 2024: the marketing pays off."],
+      ["300M", "Creator Club members", "The loyalty programme had 300 million members by 2022, and returning users convert 35.3% better."]],
+    finds: [
+      ["Seen everywhere", "High traffic, mostly on phones, and a big social media presence: Adidas is very visible and culturally relevant."],
+      ["But not close", "High bounce rates and few registrations and purchases: the engagement is on the surface."],
+      ["Promotion over people", "The ads push products and lack personal touch and local trends."],
+      ["Think smaller", "Personal, local and community-led marketing, like Nude Project's, would build a real emotional bond."]],
+    glance: [["Challenge", "A huge brand online, but it feels far away."], ["What I did", "Audience, personas, search strategy and the You Got This campaign."], ["Outcome", "Three ideas to build a real community."]],
+    facts: [["20M+", "visits from search"], ["+11%", "direct sales"], ["18–34", "target audience"]],
+    short: ["Strong numbers, thin engagement: lots of promotion, little real connection.", "Learn from Nude Project: show the makers, go small, spend less on perfect ads."],
     dek: "One of the biggest followings in fashion and 38 million visitors. So why does Adidas feel so far away?",
     meta: [["Course", "Digital Marketing"], ["Brand", "Adidas"], ["Date", "January 2026"]],
     brief: [
@@ -95,12 +133,6 @@ const PROJECTS = [
     ],
     quote: "Adidas needs to start thinking smaller.",
     opener: { src: "assets/img/projects/adidas/opener.jpg", pos: "50% 50%", alt: "Two football players face to face, the cover of the Adidas presentation" },
-    slides: [
-      ["assets/img/projects/adidas/09.jpg", "The You Got This campaign, 2025"],
-      ["assets/img/projects/adidas/07.jpg", "Digital strategy"],
-      ["assets/img/projects/adidas/13.jpg", "What is missing: Adidas and Nude Project"],
-      ["assets/img/projects/adidas/11.jpg", "Strategy analysis"],
-    ],
     file: "papers/digital-marketing-adidas.pdf", pages: 15,
   },
 ];
@@ -214,21 +246,29 @@ const feature = (k, n) => {
       <h3>${title}</h3>
       <p class="dek">${p.dek}</p>
       <dl class="meta">${p.meta.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>
-      <div class="cols lead tap" data-pop="sec" role="button" tabindex="0" aria-label="Read the brief"><h4>The brief</h4>${p.brief.map((x) => `<p>${x}</p>`).join("")}</div>
+      <div class="glance tap" data-pop="sec" data-title="The brief" role="button" tabindex="0" aria-label="Read the whole brief">
+        <h4>At a glance</h4>
+        <dl>${p.glance.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>
+        ${p.brief.map((x) => `<p class="full" hidden>${x}</p>`).join("")}
+        <span class="more">Read the brief +</span>
+      </div>
+      <ul class="facts">${p.facts.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join("")}</ul>
       ${num(n + 1, p.label)}
     </div>`,
     `<div class="pg flow story t-${t}">
       ${d[2]}
       <blockquote class="pull tap" data-pop="quote" role="button" tabindex="0">${t === "innov" ? QUOTE : ""}‘${p.quote}’</blockquote>
-      <div class="cols">${p.story.map(([h, x]) => `<div class="sec tap" data-pop="sec" role="button" tabindex="0" aria-label="Read: ${h}"><h4>${h}</h4><p>${x}</p></div>`).join("")}</div>
+      <div class="cols keys">${p.story.map(([h, x], i) => `<div class="sec tap" data-pop="sec" role="button" tabindex="0" aria-label="Read: ${h}"><h4>${h}</h4><p class="short">${p.short[i]}</p><p class="full" hidden>${x}</p><span class="more">Read more +</span></div>`).join("")}</div>
       ${PLAY[t]}
       ${num(n + 2, p.label)}
     </div>`,
-    `<div class="pg flow plates t-${t}">
+    `<div class="pg flow keys-pg t-${t}">
       ${d[3]}
-      <div class="lab">From the presentation</div>
-      <div class="grid">${p.slides.map(([src, cap], i) => `<figure class="tap" data-pop="slide" role="button" tabindex="0" aria-label="Open slide: ${cap}"><img src="${src}" alt="${cap}" draggable="false" /><figcaption><b>${i + 1}</b>${cap}</figcaption></figure>`).join("")}</div>
-      <div class="pdf">${link(p.file, "Open the presentation ↗", "go")}<span class="lab">PDF, ${p.pages} pages</span></div>
+      <div class="lab">Key indicators</div>
+      <div class="kpis n${p.kpis.length}">${p.kpis.map(([v, l, more]) => `<div class="kpi tap" data-pop="kpi" data-more="${more}" role="button" tabindex="0"><b>${v}</b><span>${l}</span></div>`).join("")}</div>
+      <div class="lab">What I found out</div>
+      <ol class="finds">${p.finds.map(([h, x]) => `<li class="tap" data-pop="sec" role="button" tabindex="0"><h4>${h}</h4><p>${x}</p></li>`).join("")}</ol>
+      <div class="pdf">${link(p.file, "The whole paper ↗", "go")}<span class="lab">PDF, ${p.pages} pages</span></div>
       ${num(n + 3, p.label)}
     </div>`,
   ];
@@ -293,7 +333,7 @@ const PAGES = [
       <li data-goto="9"><b>09</b><span>Nude Project × Ganni<small>Innovation and Marketing</small></span></li>
       <li data-goto="13"><b>13</b><span>On, the next run<small>Technology Evolution</small></span></li>
       <li data-goto="17"><b>17</b><span>Adidas, think smaller<small>Digital Marketing</small></span></li>
-      <li data-goto="21"><b>21</b><span>The art<small>On the weekends</small></span></li>
+      <li data-goto="21"><b>21</b><span>Gallery<small>The art, on the weekends</small></span></li>
       <li data-goto="23"><b>23</b><span>Skills<small>Methods and tools</small></span></li>
       <li data-goto="24"><b>24</b><span>Write to me<small>Contact</small></span></li>
     </ol>
@@ -325,20 +365,37 @@ const PAGES = [
   ...feature(2, 13),
   ...feature(3, 17),
 
-  /* 21 */
-  `<div class="pg photo">${full("assets/img/art/le-tigreee.jpg", "Painting of a tiger on hot pink with the words Well hello")}</div>`,
-
-  /* 22: the art */
-  `<div class="pg flow art">
-    <div class="lab">On the weekends</div>
-    <h2>The art</h2>
-    <p class="dek">Outside school I paint: spray paint, stencils, collage and a little glitter. Every canvas is an original, signed and painted by hand.</p>
-    <div class="pair">
-      <figure><img class="in-me" src="assets/img/art/shaka.jpg" alt="Painting of a surfer above a dark wave. Go inside" role="button" tabindex="0" draggable="false" /><figcaption class="lab">Shaka</figcaption></figure>
-      <figure><img class="in-me" src="assets/img/art/free-spirit.jpg" alt="Pink painting of a surfer with the words Free Spirit. Go inside" role="button" tabindex="0" draggable="false" /><figcaption class="lab">Free Spirit</figcaption></figure>
+  /* 21 and 22: the art, in the style of leonie-manola-art.com, with the videos from it */
+  `<div class="pg gal gal-l">
+    <div class="g-top"><b>● Leonie Manola Liechti</b><span>Graffiti artist<br/>Student at IED Barcelona<br/>Walls. Canvas. Posters.</span></div>
+    <div class="g-hero">
+      <video src="assets/video/wall.mp4" poster="assets/video/wall.jpg" muted loop playsinline preload="none" aria-label="Video: painting a wall in Barcelona"></video>
+      <h2>Gallery</h2>
+      <button class="g-sound" data-play="sound" aria-pressed="false"><i></i><span>Sound off</span></button>
     </div>
-    <div class="pdf">${link(ART_SITE, "See all the paintings ↗", "go")}<span class="lab">leonie-manola-art.com</span></div>
-    ${num(22, "Art")}
+    <div class="g-strip" aria-hidden="true"><span>${"Gallery / ".repeat(12)}</span><span>${"Gallery / ".repeat(12)}</span></div>
+    <p class="g-intro">On the weekends I paint: spray paint, stencils, collage and a little glitter. Every canvas is an original, signed and painted by hand, on walls, canvas and posters.</p>
+    <figure class="g-clip">
+      <video src="assets/video/atelier.mp4" poster="assets/video/atelier.jpg" muted loop playsinline preload="none" aria-label="Video: painting a wall with a friend"></video>
+      <figcaption><b>/ Painting day</b><span>[ Video ]</span></figcaption>
+    </figure>
+    <div class="g-foot"><span>© 2026 Leonie Manola Liechti</span><span>21</span></div>
+  </div>`,
+
+  `<div class="pg gal gal-r" data-cat="all">
+    <div class="g-chips" role="group" aria-label="Filter the paintings">
+      <button data-play="cat" data-cat="all" aria-pressed="true">All</button><button data-play="cat" data-cat="acrylic" aria-pressed="false">Acrylic</button><button data-play="cat" data-cat="stencil" aria-pressed="false">Stencil graffiti</button><button data-play="cat" data-cat="graffiti" aria-pressed="false">Graffiti</button>
+    </div>
+    <div class="g-works">
+      <figure data-cat="acrylic" class="big"><img class="in-me" src="assets/img/art/le-tigreee.jpg" alt="Painting of a tiger on hot pink with the words Well hello. Go inside" role="button" tabindex="0" draggable="false" />
+        <figcaption><b>/ Le tigreee</b><span>[ Acrylic ]</span><small>120 × 140 cm · 2025</small></figcaption></figure>
+      <figure data-cat="stencil"><img class="in-me" src="assets/img/art/shaka.jpg" alt="Painting of a surfer above a white wave. Go inside" role="button" tabindex="0" draggable="false" />
+        <figcaption><b>/ Shaka</b><span>[ Stencil graffiti ]</span></figcaption></figure>
+      <figure data-cat="graffiti"><img class="in-me" src="assets/img/art/free-spirit.jpg" alt="Pink painting of a surfer with the words Free Spirit. Go inside" role="button" tabindex="0" draggable="false" />
+        <figcaption><b>/ Free spirit</b><span>[ Graffiti ]</span><small class="sold">Sold</small></figcaption></figure>
+    </div>
+    <div class="g-cta">${link(ART_SITE + "/contact", "Interested in a painting? Contact me →", "g-btn")}${link(ART_SITE + "/portfolio", "All paintings ↗", "g-all")}</div>
+    <div class="g-foot"><span>leonie-manola-art.com</span><span>22</span></div>
   </div>`,
 
   /* 23: skills */
