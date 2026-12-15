@@ -1,6 +1,6 @@
 # Lolo
 
-The portfolio of Leonie Manola Liechti: a magazine you can flip through, page by page. Plain HTML, CSS and JavaScript, nothing to install.
+The portfolio of Leonie Manola Liechti: a magazine you can flip through, page by page, shown alone in a white room like a piece in a gallery. Everything happens inside the magazine: pull a corner or drag a page to turn it, click anything to look closer, click a picture to go inside it. Plain HTML, CSS and JavaScript, nothing to install.
 
 ## Edit the content
 
@@ -11,15 +11,13 @@ Everything lives in `js/content.js`:
 - `SENTENCE`: the sentence on page 5.
 - `DIVES`: the pictures you can go inside, in order, and the spot the camera flies to.
 - `PAGES`: the text on every page. Odd numbers are left-hand pages, even numbers right-hand. Keep the total number even.
-- `CARDS`: the small pages below the magazine.
 
 After a change, raise the `?v=` number in `index.html` so visitors get the new files.
 
 ## Other files
 
-- `js/flipbook.js`: turning and bending the pages
+- `js/flipbook.js`: turning and bending the pages, looking closer, the moving text
 - `js/dive.js`: going inside the pictures
-- `js/page.js`: the sliding name, the pencil box and the cards
 - `css/style.css`: the design
 
 ## Preview

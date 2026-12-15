@@ -292,14 +292,3 @@ PAGES.forEach((html, n) => {
   PAGES[n] = t.innerHTML;
 });
 
-/* The cards under the magazine: page to open, title, small line. */
-const CARDS = [
-  [4, "about me", "graffiti, surf and horses"],
-  [10, "the art", "the door to my paintings"],
-  [12, "street art gràcia", "project, design thinking"],
-  [13, "innovation", "project, nude project and ganni"],
-  [14, "on", "project, technology evolution"],
-  [15, "adidas", "project, digital marketing"],
-  [16, "tools", "figma, photoshop, illustrator"],
-  [20, "say hi", "walls, canvases or just hello"],
-];

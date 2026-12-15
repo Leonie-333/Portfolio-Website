@@ -1,27 +1,33 @@
-/* LOLO flipbook: pages that bend like paper. Drag, tap, keys, slider. No libraries. */
+/* LOLO flipbook: pages that bend like paper. Drag a page or its corner to turn it,
+   click anything to look closer, arrow keys work too. No libraries. */
 const BOOK = (() => {
   const PW = 600, PH = 800;   // one page, in design pixels
   const STRIPS = 14;          // the turning page is cut into strips that curve together
   const $ = (id) => document.getElementById(id);
-  const book = $("book"), scaler = $("bookScale"), stage = $("stage");
-  const folioEl = $("folio"), prevBtn = $("prev"), nextBtn = $("next");
+  const book = $("book"), scaler = $("bookScale"), stage = $("stage"), folioEl = $("folio");
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 
   let single = false, leaves = [], current = 0, target = 0, scale = 1;
   let turning = null;         // { el, segs, i, p } while a page is in the air
-  let running = false;
-  const listeners = [];
+  let running = false, zoom = null, corners = [];
 
   const isSingle = () => innerWidth < 760 || innerWidth / innerHeight < 0.95;
   const pageToCurrent = (p) => (single ? p : Math.ceil(p / 2));
   const sides = (i) => single ? [PAGES[i], `<div class="pg"></div>`] : [PAGES[2 * i], PAGES[2 * i + 1]];
+  const width = () => (single ? PW : PW * 2);
+  // On phones the last page stays in view; on wide screens the book can close.
+  const last = () => (single ? leaves.length - 1 : leaves.length);
 
-  function pages() {
-    if (single) return [current];
-    if (current === 0) return [0];
-    if (current === leaves.length) return [PAGES.length - 1];
-    return [2 * current - 1, 2 * current];
+  function pagesAt(c) {
+    if (single) return [c];
+    if (c === 0) return [0];
+    if (c === leaves.length) return [PAGES.length - 1];
+    return [2 * c - 1, 2 * c];
   }
+  // the face of a leaf that shows page p
+  const faceOf = (p) => single ? leaves[p] && leaves[p].children[0]
+    : p % 2 ? leaves[(p - 1) / 2] && leaves[(p - 1) / 2].children[1] : leaves[p / 2] && leaves[p / 2].children[0];
 
   function build(keepPage = 0) {
     single = isSingle();
@@ -36,15 +42,24 @@ const BOOK = (() => {
       book.appendChild(leaf);
       return leaf;
     });
+    // the corners of the open pages: pull one to turn, or focus it and press Enter
+    corners = [["prev", "Previous page", -1], ["next", "Next page", 1]].map(([cls, name, d]) => {
+      const c = document.createElement("button");
+      c.className = "corner " + cls;
+      c.setAttribute("aria-label", name);
+      c.onclick = (e) => { if (e.detail === 0) turn(d); };   // the mouse turns it through the drag code
+      book.appendChild(c);
+      return c;
+    });
     book.classList.add("still");   // no gliding when the book first appears
     setTimeout(() => book.classList.remove("still"), 80);
     turning = null;
+    zoom = null;
+    stage.classList.remove("zoomed");
     current = target = Math.min(pageToCurrent(keepPage), last());
     layout();
     settle();
   }
-  // On phones the last page stays in view; on wide screens the book can close.
-  const last = () => (single ? leaves.length - 1 : leaves.length);
 
   /* Put every leaf flat on its side and update the labels. */
   function settle() {
@@ -58,6 +73,10 @@ const BOOK = (() => {
       f.inert = i !== current;
       b.inert = single || i !== current - 1;
     });
+    // the text on the open pages moves in once; pages out of view are reset for next time
+    const open = new Set(pagesAt(current).map(faceOf));
+    book.querySelectorAll(".face.live").forEach((f) => open.has(f) || f.classList.remove("live"));
+    open.forEach((f) => f && f.classList.add("live"));
     frame();
   }
 
@@ -69,24 +88,22 @@ const BOOK = (() => {
     book.classList.toggle("at-end", current === L);
     book.style.setProperty("--left-stack", Math.min(current, 8));
     book.style.setProperty("--right-stack", Math.min(L - current, 8));
-    const p = pages();
-    folioEl.textContent = p[0] === 0 ? "cover" : p[0] === PAGES.length - 1 ? "back cover" : p.length === 2 ? `pages ${p[0]} and ${p[1]}` : `page ${p[0]}`;
-    prevBtn.disabled = current === 0;
-    nextBtn.disabled = current === last();
-    const nav = [...document.querySelectorAll(".top nav [data-goto]")];
-    const here = nav.filter((a) => pageToCurrent(+a.dataset.goto) <= current).pop();
-    nav.forEach((a) => a.classList.toggle("on", a === here));
-    listeners.forEach((f) => f(current, last()));
+    const p = pagesAt(current);
+    folioEl.textContent = p[0] === 0 ? "Cover" : p[0] === PAGES.length - 1 ? "Back cover" : p.length === 2 ? `Pages ${p[0]} and ${p[1]}` : `Page ${p[0]}`;
+    corners[0].hidden = current === 0;
+    corners[1].hidden = current === last();
   }
 
   /* ---------- A bending page ---------- */
-  function lift(i) {
+  function lift(i, dir) {
     const [f, b] = sides(i);
     const w = PW / STRIPS;
     const el = document.createElement("div");
     el.className = "bender";
     el.inert = true;
     el.style.zIndex = leaves.length * 3;
+    // the side that is arriving moves its text in, in step with the real page under it
+    const lf = dir < 0 ? " live" : "", lb = dir > 0 ? " live" : "";
     const segs = [];
     let parent = el;
     for (let s = 0; s < STRIPS; s++) {
@@ -95,8 +112,8 @@ const BOOK = (() => {
       seg.style.width = w + "px";
       seg.style.left = (s ? w : 0) + "px";
       seg.innerHTML =
-        `<div class="sf f"><div class="win" style="left:${-s * w}px">${f}</div><i></i></div>` +
-        `<div class="sf b"><div class="win" style="left:${-(PW - (s + 1) * w)}px">${b}</div><i></i></div>`;
+        `<div class="sf f"><div class="win${lf}" style="left:${-s * w}px">${f}</div><i></i></div>` +
+        `<div class="sf b"><div class="win${lb}" style="left:${-(PW - (s + 1) * w)}px">${b}</div><i></i></div>`;
       parent.appendChild(seg);
       segs.push({ seg, fs: seg.children[0].lastChild, bs: seg.children[1].lastChild });
       parent = seg;
@@ -136,9 +153,10 @@ const BOOK = (() => {
   function startTurn(dir) {
     const i = dir > 0 ? current : current - 1;
     hush();
-    lift(i);
+    lift(i, dir);
     bend(dir > 0 ? 0 : 1);
     leaves[i].style.visibility = "hidden";
+    pagesAt(current + dir).map(faceOf).forEach((f) => f && f.classList.add("live"));
   }
   // a playing video stops when its page turns
   const hush = () => book.querySelectorAll("video").forEach((v) => v.pause());
@@ -159,23 +177,62 @@ const BOOK = (() => {
       drop();
     }
     running = false;
-    if (isSingle() !== single) build(pages()[0]);   // window changed while a page was turning
+    if (isSingle() !== single) build(pagesAt(current)[0]);   // window changed while a page was turning
   }
-  const goLeaf = (n) => { target = Math.max(0, Math.min(last(), n)); run(); };
+  const goLeaf = (n) => { if (zoom) closer(false); target = Math.max(0, Math.min(last(), n)); run(); };
   const turn = (d) => goLeaf(target + d);
   const goTo = (p) => goLeaf(pageToCurrent(p));
 
-  /* ---------- Drag or tap a page ---------- */
+  /* ---------- Look closer: the camera moves in, and follows the mouse ---------- */
+  // the part of the book that has paper on it, in book-scale pixels
+  const region = () => single ? [0, PW] : current === 0 || current === leaves.length ? [PW / 2, PW * 1.5] : [0, 2 * PW];
+  const near = () => Math.min(2.4, Math.max(scale * 1.9, 1.1));
+  function place() {
+    const w = width(), vw = stage.clientWidth, vh = stage.clientHeight;
+    let S = scale, tx = 0, ty = 0;
+    if (zoom) {
+      S = near();
+      const [x0, x1] = region(), mix = (a, b, k) => a + (b - a) * k;
+      tx = (x1 - x0) * S <= vw ? -((x0 + x1) / 2 - w / 2) * S : mix(-vw / 2 - (x0 - w / 2) * S, vw / 2 - (x1 - w / 2) * S, zoom.fx);
+      ty = PH * S <= vh ? 0 : mix(-vh / 2 + (PH / 2) * S, vh / 2 - (PH / 2) * S, zoom.fy);
+    }
+    scaler.style.transform = `translate(-50%, -50%) translate(${tx}px, ${ty}px) scale(${S})`;
+  }
+  function closer(on, x, y) {
+    zoom = on ? { fx: clamp(x / innerWidth), fy: clamp(y / innerHeight) } : null;
+    stage.classList.toggle("zoomed", !!zoom);
+    place();
+  }
+  let follow = 0;
+  addEventListener("pointermove", (e) => {
+    if (!zoom || e.pointerType !== "mouse" || drag) return;
+    zoom.fx = clamp(e.clientX / innerWidth); zoom.fy = clamp(e.clientY / innerHeight);
+    cancelAnimationFrame(follow);
+    follow = requestAnimationFrame(place);
+  });
+
+  /* ---------- Drag, tap or click a page ---------- */
   let drag = null;
   book.addEventListener("pointerdown", (e) => {
-    if (running || drag || e.button > 0 || e.target.closest("a, button, video, [data-goto]")) return;
-    const x = (e.clientX - book.getBoundingClientRect().left) / scale;
+    if (running || drag || e.button > 0 || e.target.closest("a, button:not(.corner), video, [data-goto]")) return;
+    const r = scaler.getBoundingClientRect(), S = r.width / width();
+    const shift = single ? 0 : current === 0 ? -PW / 2 : current === leaves.length ? PW / 2 : 0;
+    const x = (e.clientX - r.left) / S - shift;               // on the book, without its slide
     const dir = single ? (x > PW * 0.35 ? 1 : -1) : x > PW ? 1 : -1;
-    drag = { dir, x: e.clientX, id: e.pointerId, moved: false, on: e.target };
+    drag = { dir, x: e.clientX, y: e.clientY, id: e.pointerId, moved: false, on: e.target, bx: x, zoomed: !!zoom, from: zoom && { ...zoom } };
   });
   addEventListener("pointermove", (e) => {
     if (!drag || e.pointerId !== drag.id) return;
-    const dx = e.clientX - drag.x;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (drag.zoomed) {                                         // close up: a finger moves the camera
+      if (Math.hypot(dx, dy) > 6) drag.moved = true;
+      if (drag.moved && e.pointerType !== "mouse") {
+        zoom.fx = clamp(drag.from.fx - (dx / innerWidth) * 1.4);
+        zoom.fy = clamp(drag.from.fy - (dy / innerHeight) * 1.4);
+        place();
+      }
+      return;
+    }
     if (!drag.moved) {
       if (Math.abs(dx) < 6) return;
       drag.dir = single ? (dx < 0 ? 1 : -1) : drag.dir;   // phones: swipe either way
@@ -192,15 +249,24 @@ const BOOK = (() => {
     const d = drag;
     drag = null;
     book.classList.remove("dragging");
+    if (d.zoomed) {
+      if (!d.moved && e.type === "pointerup") {
+        const pic = d.on.closest(".in-me");
+        if (pic) DIVE.open(pic); else closer(false);
+      }
+      return;
+    }
     if (!d.moved) {
       if (e.type !== "pointerup") return;
       const pic = d.on.closest(".in-me"), words = d.on.closest(".s");
-      if (pic) DIVE.open(pic);                                        // go inside the picture
-      else if (words && e.pointerType === "touch") {                  // phones: tap a sentence to mark it
-        const was = words.classList.contains("on");
+      const edge = d.on.closest(".corner") || !d.on.closest(".face") ||
+        (single ? d.bx > PW - 56 || d.bx < 40 : d.bx < 56 || d.bx > 2 * PW - 56);
+      if (edge) turn(d.dir);                                          // the outer edge turns the page
+      else if (pic) DIVE.open(pic);                                   // go inside the picture
+      else if (words && e.pointerType === "touch" && !words.classList.contains("on")) {
         book.querySelectorAll(".s.on").forEach((s) => s.classList.remove("on"));
-        words.classList.toggle("on", !was);
-      } else turn(d.dir);
+        words.classList.add("on");                                    // phones: a tap marks the sentence
+      } else closer(true, e.clientX, e.clientY);                      // look closer
       return;
     }
     running = true;
@@ -215,44 +281,42 @@ const BOOK = (() => {
   addEventListener("pointerup", release);
   addEventListener("pointercancel", release);
 
-  /* ---------- Buttons, keys, links ---------- */
-  prevBtn.onclick = () => turn(-1);
-  nextBtn.onclick = () => turn(1);
+  /* ---------- Keys and links inside the magazine ---------- */
   addEventListener("keydown", (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.key === "ArrowRight") turn(1);
-    if (e.key === "ArrowLeft") turn(-1);
+    if (e.key === "ArrowRight" || e.key === "PageDown") turn(1);
+    if (e.key === "ArrowLeft" || e.key === "PageUp") turn(-1);
+    if (e.key === "Home") goLeaf(0);
+    if (e.key === "End") goLeaf(last());
+    if (e.key === "Escape" && zoom) closer(false);
   });
   document.addEventListener("click", (e) => {
     const g = e.target.closest("[data-goto]");
     if (!g) return;
     e.preventDefault();
-    if (!book.contains(g)) {
-      const r = stage.getBoundingClientRect();
-      if (r.top < 0 || r.bottom > innerHeight + 40) scrollTo({ top: g.closest(".top") ? 0 : r.top + scrollY - 16, behavior: calm.matches ? "auto" : "smooth" });
-    }
     goTo(+g.dataset.goto);
   });
 
-  /* ---------- Fit to screen ---------- */
+  /* ---------- Fit to the room ---------- */
   function layout() {
-    const w = single ? PW : PW * 2;
-    const availW = stage.clientWidth - (single ? 16 : 40);
-    const top = stage.getBoundingClientRect().top + scrollY;
-    const availH = Math.max(single ? 420 : 440, innerHeight - top - 74);
-    scale = Math.min(availW / w, availH / PH, 1.3);
+    const w = width();
+    // room around the piece, as on a gallery wall; the label sits in the margin
+    const availW = stage.clientWidth - (single ? 24 : Math.max(160, stage.clientWidth * 0.3));
+    const availH = stage.clientHeight - (single ? 150 : Math.max(150, stage.clientHeight * 0.2));
+    scale = Math.min(availW / w, availH / PH, 1.25);
     book.style.width = scaler.style.width = w + "px";
     book.style.height = scaler.style.height = PH + "px";
-    scaler.style.transform = `translate(-50%, -50%) scale(${scale})`;
-    stage.style.height = PH * scale + 24 + "px";
+    place();
   }
   let rt;
   addEventListener("resize", () => {
     clearTimeout(rt);
-    rt = setTimeout(() => (isSingle() !== single && !running && !drag ? build(pages()[0]) : layout()), 120);
+    rt = setTimeout(() => (isSingle() !== single && !running && !drag ? build(pagesAt(current)[0]) : layout()), 120);
   });
 
   build(0);
   if (document.fonts) document.fonts.ready.then(layout);
-  return { goLeaf, onChange(f) { listeners.push(f); f(current, last()); } };
+  // camera moves glide only once the magazine is in place
+  requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.add("ready")));
+  return { goLeaf, goTo };
 })();
