@@ -214,7 +214,7 @@ const BOOK = (() => {
   /* ---------- Drag, tap or click a page ---------- */
   let drag = null;
   book.addEventListener("pointerdown", (e) => {
-    if (running || drag || e.button > 0 || e.target.closest("a, button:not(.corner), video, [data-goto], [data-pop]")) return;
+    if (running || drag || e.button > 0 || e.target.closest("a, button:not(.corner), video, [data-goto], [data-pop], [data-mag], [data-rail]")) return;
     const r = scaler.getBoundingClientRect(), S = r.width / width();
     const shift = single ? 0 : current === 0 ? -PW / 2 : current === leaves.length ? PW / 2 : 0;
     const x = (e.clientX - r.left) / S - shift;               // on the book, without its slide
@@ -287,12 +287,12 @@ const BOOK = (() => {
 
   /* ---------- Keys and links inside the magazine ---------- */
   addEventListener("keydown", (e) => {
-    if (e.metaKey || e.ctrlKey || e.altKey || document.querySelector("dialog[open]")) return;
+    if (e.metaKey || e.ctrlKey || e.altKey || !isOpen() || document.querySelector("dialog[open]")) return;
     if (e.key === "ArrowRight" || e.key === "PageDown") turn(1);
     if (e.key === "ArrowLeft" || e.key === "PageUp") turn(-1);
     if (e.key === "Home") goLeaf(0);
     if (e.key === "End") goLeaf(last());
-    if (e.key === "Escape" && zoom) closer(false);
+    if (e.key === "Escape") zoom ? closer(false) : SHELF.close();
   });
   document.addEventListener("click", (e) => {
     const g = e.target.closest("[data-goto]");
@@ -315,12 +315,19 @@ const BOOK = (() => {
   let rt;
   addEventListener("resize", () => {
     clearTimeout(rt);
-    rt = setTimeout(() => (isSingle() !== single && !running && !drag ? build(pagesAt(current)[0]) : layout()), 120);
+    rt = setTimeout(() => !isOpen() ? 0 : (isSingle() !== single && !running && !drag ? build(pagesAt(current)[0]) : layout()), 120);
   });
 
-  build(0);
-  if (document.fonts) document.fonts.ready.then(layout);
+  const isOpen = () => PAGES.length > 0 && !document.body.classList.contains("on-rail");
+  // open another magazine: its pages replace the ones in the book
+  function load(pages) {
+    hush();
+    running = false; drag = null;
+    PAGES.splice(0, PAGES.length, ...pages);
+    build(0);
+  }
+  if (document.fonts) document.fonts.ready.then(() => isOpen() && layout());
   // camera moves glide only once the magazine is in place
   requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.add("ready")));
-  return { goLeaf, goTo };
+  return { goLeaf, goTo, load, hush };
 })();

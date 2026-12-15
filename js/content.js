@@ -310,26 +310,37 @@ const SIGNATURE = `<svg class="sign" viewBox="0 -10 578 357" fill="none" stroke=
   <path d="M492 141 C493.3 140.7 489.5 144.8 500 139 C510.5 133.2 543.5 113.5 555 106 C566.5 98.5 566.5 96.8 569 94 C571.5 91.2 570.8 90.3 570 89 C569.2 87.7 567.7 86.3 564 86 C560.3 85.7 556.7 84.5 548 87 C539.3 89.5 518 98.7 512 101"/></svg>`;
 
 
-/* ---- The pages, in order. 0 is the cover. ----
-   Odd numbers are left-hand pages, even numbers right-hand pages.
-   Keep the total number of pages even.                          */
-const PAGES = [
-  /* 0: cover: the graffiti leopard as a poster. Move the mouse over it. */
-  `<div class="pg cover poster">
-    <svg class="pstar" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 3 L61.5 37 L97 38 L68.5 59.5 L79 95 L50 74 L21 95 L31.5 59.5 L3 38 L38.5 37 Z"/></svg>
-    <img class="cat" src="assets/img/leopard-cut.png" alt="Graffiti stencil of a roaring leopard" draggable="false" />
-    <div class="grain" aria-hidden="true"></div>
-    <i class="reg h" aria-hidden="true"></i><i class="reg v" aria-hidden="true"></i><i class="frame" aria-hidden="true"></i>
-    <h2 class="word" aria-label="lolo"><span>l</span><span>o</span><span>l</span><span>o</span><span>.</span></h2>
-    <ul class="lines-c">
-      <li><b>Four projects</b></li><li>from IED Barcelona</li>
-      <li>Street art for Gràcia</li><li>Ganni's fabric for the future</li><li>On, the next run</li><li>Adidas, think smaller</li>
-    </ul>
-    <p class="info">Issue<br/>No. 1<br/>Leonie<br/>Manola<br/>Liechti<br/>Winter<br/>2026</p>
-  </div>`,
+/* ---- Six magazines on a rail ----
+   Every magazine has the same masthead in its own colour, like a stack of fashion issues:
+   a cover, four pages inside and a back cover. Odd pages are left-hand pages.          */
 
-  /* 1: about me */
-  `<div class="pg flow hello">
+/* the cover of one magazine: a photo, the masthead and the cover lines */
+const COVER = (m) => `<div class="pg vcover c-${m.key}">
+    <img class="full" src="${m.img}" style="object-position:${m.pos}" alt="${m.alt}" draggable="false" />
+    <div class="v-shade" aria-hidden="true"></div>
+    <h2 class="v-mast" aria-label="Lolo">LOLO</h2>
+    <div class="v-date"><span>${m.kicker}</span><span>Winter 2026</span></div>
+    <ul class="v-lines">${m.lines.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join("")}</ul>
+    <p class="v-big">${m.big}</p>
+    <div class="v-foot">${BARCODE}<span>No. ${m.no}<br/>Leonie Manola Liechti</span></div>
+  </div>`;
+
+/* the back cover: where to go next */
+const BACK = (m, next) => `<div class="pg vback c-${m.key}">
+    <p class="lab">Lolo No. ${m.no} · ${m.name}</p>
+    <div class="vb-next" data-mag="${next.key}" role="button" tabindex="0">
+      <span class="lab">Next on the rail</span>
+      <b>${next.name}</b>
+      <span class="vb-go">Take it off the hanger →</span>
+    </div>
+    <button class="vb-rail" data-rail>← Back to the rail</button>
+    <h2 class="v-mast" aria-hidden="true">LOLO</h2>
+    <p class="lab vb-colo">© 2026 Leonie Manola Liechti · Zürich, Barcelona</p>
+  </div>`;
+
+/* ---------- the pages inside ---------- */
+const P = {
+  about: `<div class="pg flow hello">
     <div class="lab">About me</div>
     <h2>Hello, I'm Leonie.</h2>
     <p class="dek">Lolo for short. I grew up in Zürich, and I study Business Design at IED Barcelona.</p>
@@ -340,50 +351,75 @@ const PAGES = [
       <div><dt>Off duty</dt><dd>Graffiti, surfing and riding</dd></div>
     </dl>
     <div class="cols">
-      <p>This issue is about my school work. Four projects from this year: a street art project for the neighbourhood of Gràcia, two brands that innovate in very different ways, the future of the running shoe brand On, and a close look at Adidas online.</p>
-      <p>Looking back, all four come back to the same thing: people, and the communities they build. Each feature gives you the story in short, the numbers that matter and what I found out. The whole paper is one click away.</p>
-      <p>Outside school I paint. The art is on pages 21 and 22.</p>
+      <p>Six magazines hang on this rail. Four are school projects from this year: a street art project for the neighbourhood of Gràcia, two brands that innovate in very different ways, the future of the running shoe brand On, and a close look at Adidas online.</p>
+      <p>Looking back, all four come back to the same thing: people, and the communities they build. Each one gives you the story in short, the numbers that matter and what I found out.</p>
+      <p>Outside school I paint. The art has a magazine of its own.</p>
     </div>
     ${STAR}
     ${num(1, "About me")}
   </div>`,
 
-  /* 2: contents */
-  `<div class="pg flow contents">
-    <div class="lab">In this issue</div>
-    <h2>Contents</h2>
+  rail: `<div class="pg flow contents">
+    <div class="lab">On the rail</div>
+    <h2>Six<br/>issues</h2>
     <ol>
-      <li data-goto="1"><b>01</b><span>About me<small>Hello, I'm Leonie</small></span></li>
-      <li data-goto="5"><b>05</b><span>Letters from Juliet<small>Street Art Gràcia</small></span></li>
-      <li data-goto="9"><b>09</b><span>Nude Project × Ganni<small>Innovation and Marketing</small></span></li>
-      <li data-goto="13"><b>13</b><span>On, the next run<small>Technology Evolution</small></span></li>
-      <li data-goto="17"><b>17</b><span>Adidas, think smaller<small>Digital Marketing</small></span></li>
-      <li data-goto="21"><b>21</b><span>Gallery<small>The art, on the weekends</small></span></li>
-      <li data-goto="23"><b>23</b><span>Skills<small>Methods and tools</small></span></li>
-      <li data-goto="24"><b>24</b><span>Write to me<small>Contact</small></span></li>
+      <li data-mag="me"><b>00</b><span>About me and skills<small>You are reading it</small></span></li>
+      <li data-mag="gracia"><b>01</b><span>Letters from Juliet<small>Street Art Gràcia</small></span></li>
+      <li data-mag="innov"><b>02</b><span>Nude Project × Ganni<small>Innovation and Marketing</small></span></li>
+      <li data-mag="on"><b>03</b><span>On, the next run<small>Technology Evolution</small></span></li>
+      <li data-mag="adidas"><b>04</b><span>Adidas, think smaller<small>Digital Marketing</small></span></li>
+      <li data-mag="art"><b>05</b><span>The art<small>Gallery</small></span></li>
     </ol>
-    ${num(2, "Contents")}
+    ${num(2, "On the rail")}
   </div>`,
 
-  /* 3 */
-  `<div class="pg photo ships">${full("assets/img/ships.jpg", "Red tankers on a deep blue sea, seen from a plane")}
-    <div class="lab cap">Out of the bubble</div>
+  skills: `<div class="pg flow skills">
+    <div class="lab">Skills</div>
+    <h2>Methods<br/>and tools</h2>
+    <ul class="methods">
+      <li class="tap" data-pop="method" data-text="Start with people: listen, define the problem, sketch, test on the street and improve. That is how Letters from Juliet came about." role="button" tabindex="0">Design thinking <span aria-hidden="true">+</span></li><li class="tap" data-pop="method" data-text="Talking to locals and students in Gràcia, young and old, to find out what they really think of street art." role="button" tabindex="0">Interviews and field research <span aria-hidden="true">+</span></li><li class="tap" data-pop="method" data-text="Nine boxes that show how a brand creates value. I drew them before and after the innovation for Nude Project and Ganni, and for On and Adidas." role="button" tabindex="0">Business Model Canvas <span aria-hidden="true">+</span></li><li class="tap" data-pop="method" data-text="Emma, the law student, and Giuliano, the football player, for Ganni; the fashionista and the performance athlete for Adidas." role="button" tabindex="0">Personas and segmentation <span aria-hidden="true">+</span></li><li class="tap" data-pop="method" data-text="Signals from inside and outside an industry, mapped by time horizon. Smart insoles, 3D scans and running clubs for On." role="button" tabindex="0">Trends and signals <span aria-hidden="true">+</span></li><li class="tap" data-pop="method" data-text="Objectives, product, price, place and promotion, strategies for awareness, acquisition, service and loyalty, and a timetable. Written for Ganni's cycora." role="button" tabindex="0">Marketing plans and the four Ps <span aria-hidden="true">+</span></li>
+    </ul>
+    <ul class="apps">
+      ${app("figma", "Figma", "the favourite")}
+      ${app("ps", "Photoshop", "Adobe")}
+      ${app("ai", "Illustrator", "Adobe")}
+      ${app("capcut", "CapCut", "for video")}
+    </ul>
+    ${num(3, "Skills")}
   </div>`,
 
-  /* 4: the eye, with the sentence over it */
-  `<div class="pg photo">${full("assets/img/lolo-eye.jpg", "Close-up of an eye", "bw")}
+  write: `<div class="pg flow write">
+    <div class="lab">Contact</div>
+    <h2>Write<br/>to me</h2>
+    <p class="dek">For a project, an internship or just a hello.</p>
+    <div class="lines">
+      ${link(ART_SITE + "/contact", "<span class='lab'>Write</span>Contact form ↗")}
+      ${link("https://instagram.com/" + INSTAGRAM, "<span class='lab'>Instagram</span>@" + INSTAGRAM + " ↗")}
+      ${link(ART_SITE, "<span class='lab'>Art</span>leonie-manola-art.com ↗")}
+    </div>
+    ${num(4, "Contact")}
+  </div>`,
+
+  /* the graffiti leopard as a riso poster. Move the mouse over it. */
+  poster: `<div class="pg cover poster">
+    <svg class="pstar" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 3 L61.5 37 L97 38 L68.5 59.5 L79 95 L50 74 L21 95 L31.5 59.5 L3 38 L38.5 37 Z"/></svg>
+    <img class="cat" src="assets/img/leopard-cut.png" alt="Graffiti stencil of a roaring leopard" draggable="false" />
+    <div class="grain" aria-hidden="true"></div>
+    <i class="reg h" aria-hidden="true"></i><i class="reg v" aria-hidden="true"></i><i class="frame" aria-hidden="true"></i>
+    <h2 class="word" aria-label="lolo"><span>l</span><span>o</span><span>l</span><span>o</span><span>.</span></h2>
+    <ul class="lines-c">
+      <li><b>The art</b></li><li>Walls</li><li>Canvas</li><li>Posters</li><li>Stencils</li><li>A little glitter</li>
+    </ul>
+    <p class="info">Gallery<br/>No. 5<br/>Leonie<br/>Manola<br/>Liechti<br/>Winter<br/>2026</p>
+  </div>`,
+
+  eye: `<div class="pg photo">${full("assets/img/lolo-eye.jpg", "Close-up of an eye", "bw")}
     <p class="over">‘I need to<br/>soak up<br/>ideas and<br/>new things.<br/>You don’t<br/>get that by<br/>staying in<br/>a bubble<br/>all day’</p>
     <div class="by">A$AP Rocky</div>
   </div>`,
 
-  /* 5 to 20: the four projects, four pages each */
-  ...feature(0, 5),
-  ...feature(1, 9),
-  ...feature(2, 13),
-  ...feature(3, 17),
-
-  /* 21 and 22: the art, in the style of leonie-manola-art.com, with the videos from it */
-  `<div class="pg gal gal-l">
+  /* the art, in the style of leonie-manola-art.com, with the videos from it */
+  galL: `<div class="pg gal gal-l">
     <div class="g-top"><b>● Leonie Manola Liechti</b><span>Graffiti artist<br/>Student at IED Barcelona<br/>Walls. Canvas. Posters.</span></div>
     <div class="g-hero">
       <video src="assets/video/wall.mp4" poster="assets/video/wall.jpg" muted loop playsinline preload="none" aria-label="Video: painting a wall in Barcelona"></video>
@@ -396,10 +432,10 @@ const PAGES = [
       <video src="assets/video/atelier.mp4" poster="assets/video/atelier.jpg" muted loop playsinline preload="none" aria-label="Video: painting a wall with a friend"></video>
       <figcaption><b>/ Painting day</b><span>[ Video ]</span></figcaption>
     </figure>
-    <div class="g-foot"><span>© 2026 Leonie Manola Liechti</span><span>21</span></div>
+    <div class="g-foot"><span>© 2026 Leonie Manola Liechti</span><span>3</span></div>
   </div>`,
 
-  `<div class="pg gal gal-r" data-cat="all">
+  galR: `<div class="pg gal gal-r" data-cat="all">
     <div class="g-chips" role="group" aria-label="Filter the paintings">
       <button data-play="cat" data-cat="all" aria-pressed="true">All</button><button data-play="cat" data-cat="acrylic" aria-pressed="false">Acrylic</button><button data-play="cat" data-cat="stencil" aria-pressed="false">Stencil graffiti</button><button data-play="cat" data-cat="graffiti" aria-pressed="false">Graffiti</button>
     </div>
@@ -412,48 +448,46 @@ const PAGES = [
         <figcaption><b>/ Free spirit</b><span>[ Graffiti ]</span><small class="sold">Sold</small></figcaption></figure>
     </div>
     <div class="g-cta">${link(ART_SITE + "/contact", "Interested in a painting? Contact me →", "g-btn")}${link(ART_SITE + "/portfolio", "All paintings ↗", "g-all")}</div>
-    <div class="g-foot"><span>leonie-manola-art.com</span><span>22</span></div>
+    <div class="g-foot"><span>leonie-manola-art.com</span><span>4</span></div>
   </div>`,
+};
 
-  /* 23: skills */
-  `<div class="pg flow skills">
-    <div class="lab">Skills</div>
-    <h2>Methods<br/>and tools</h2>
-    <ul class="methods">
-      <li class="tap" data-pop="method" data-text="Start with people: listen, define the problem, sketch, test on the street and improve. That is how Letters from Juliet came about." role="button" tabindex="0">Design thinking <span aria-hidden="true">+</span></li><li class="tap" data-pop="method" data-text="Talking to locals and students in Gràcia, young and old, to find out what they really think of street art." role="button" tabindex="0">Interviews and field research <span aria-hidden="true">+</span></li><li class="tap" data-pop="method" data-text="Nine boxes that show how a brand creates value. I drew them before and after the innovation for Nude Project and Ganni, and for On and Adidas." role="button" tabindex="0">Business Model Canvas <span aria-hidden="true">+</span></li><li class="tap" data-pop="method" data-text="Emma, the law student, and Giuliano, the football player, for Ganni; the fashionista and the performance athlete for Adidas." role="button" tabindex="0">Personas and segmentation <span aria-hidden="true">+</span></li><li class="tap" data-pop="method" data-text="Signals from inside and outside an industry, mapped by time horizon. Smart insoles, 3D scans and running clubs for On." role="button" tabindex="0">Trends and signals <span aria-hidden="true">+</span></li><li class="tap" data-pop="method" data-text="Objectives, product, price, place and promotion, strategies for awareness, acquisition, service and loyalty, and a timetable. Written for Ganni's cycora." role="button" tabindex="0">Marketing plans and the four Ps <span aria-hidden="true">+</span></li>
-    </ul>
-    <ul class="apps">
-      ${app("figma", "Figma", "the favourite")}
-      ${app("ps", "Photoshop", "Adobe")}
-      ${app("ai", "Illustrator", "Adobe")}
-      ${app("capcut", "CapCut", "for video")}
-    </ul>
-    ${num(23, "Skills")}
-  </div>`,
-
-  /* 24: contact */
-  `<div class="pg flow write">
-    <div class="lab">Contact</div>
-    <h2>Write<br/>to me</h2>
-    <p class="dek">For a project, an internship or just a hello.</p>
-    <div class="lines">
-      ${link(ART_SITE + "/contact", "<span class='lab'>Write</span>Contact form ↗")}
-      ${link("https://instagram.com/" + INSTAGRAM, "<span class='lab'>Instagram</span>@" + INSTAGRAM + " ↗")}
-      ${link(ART_SITE, "<span class='lab'>Art</span>leonie-manola-art.com ↗")}
-    </div>
-    ${num(24, "Contact")}
-  </div>`,
-
-  /* 25: back cover */
-  `<div class="pg photo back-page">
-    <img class="full" src="assets/img/rider.jpg" alt="A rider on a dapple grey horse at a canter" style="object-position:62% 50%" draggable="false" />
-    <h2 class="mast">LOLO</h2>
-    <div class="lab colo">© 2026 Leonie Manola Liechti<br/>Zürich, Barcelona</div>
-  </div>`,
+/* ---------- the six magazines, in the order they hang ---------- */
+const MAGS = [
+  { key: "me", no: "00", name: "About me and skills", kicker: "The people issue",
+    img: "assets/img/lolo-eye.jpg", pos: "50% 60%", alt: "Close-up of a grey-green eye",
+    big: "Hello,<br/><i>I'm Leonie</i>",
+    lines: [["Business Design", "A student from Zürich at IED Barcelona"], ["Methods", "From street interviews to marketing plans"], ["Write to me", "For a project or an internship"]],
+    inside: () => [P.about, P.rail, P.skills, P.write] },
+  { key: "gracia", no: "01", name: "Letters from Juliet", kicker: "Street Art Gràcia",
+    img: PROJECTS[0].opener.src, pos: "50% 62%", alt: PROJECTS[0].opener.alt,
+    big: "Letters<br/><i>from Juliet</i>",
+    lines: [["Gràcia", "Street art that young and old both read as art"], ["1–2", "people knew IED. That changed the brief"], ["Posters", "Temporary, kind to the walls"]],
+    inside: () => feature(0, 1) },
+  { key: "innov", no: "02", name: "Nude Project × Ganni", kicker: "Innovation and Marketing",
+    img: PROJECTS[1].opener.src, pos: "50% 50%", alt: PROJECTS[1].opener.alt,
+    big: "Nude Project<br/><i>× Ganni</i>",
+    lines: [["€600", "to start Nude Project in 2019"], ["98%", "of recycled polyester is bottles"], ["Cycora", "Ganni's fabric from old clothes"]],
+    inside: () => feature(1, 1) },
+  { key: "on", no: "03", name: "On, the next run", kicker: "Technology Evolution",
+    img: "assets/img/projects/on/runner.jpg", pos: "64% 50%", alt: "A runner in On shoes, crouched at the start",
+    big: "On,<br/><i>the next run</i>",
+    lines: [["4 eras", "of the running shoe"], ["&lt;3 kg", "carbon per shoe, the goal"], ["Personal", "The future of running"]],
+    inside: () => feature(2, 1) },
+  { key: "adidas", no: "04", name: "Adidas, think smaller", kicker: "Digital Marketing",
+    img: PROJECTS[3].opener.src, pos: "50% 70%", alt: PROJECTS[3].opener.alt,
+    big: "Adidas,<br/><i>think smaller</i>",
+    lines: [["38.98M", "US visitors in November 2025"], ["1.4%", "of those who add to cart buy"], ["Real people", "What Nude Project does better"]],
+    inside: () => feature(3, 1) },
+  { key: "art", no: "05", name: "The art", kicker: "The art issue",
+    img: "assets/img/art/le-tigreee.jpg", pos: "50% 100%", alt: "Le tigreee, a painting of a tiger on hot pink",
+    big: "The<br/><i>gallery</i>",
+    lines: [["Le tigreee", "Acrylic, 120 × 140 cm"], ["Walls", "Painting days in Barcelona, on video"]],
+    inside: () => [P.poster, P.eye, P.galL, P.galR] },
 ];
 
 /* Every sentence gets its own span, so it can light up while you read it. */
-PAGES.forEach((html, n) => {
+const sentences = (html) => {
   const t = document.createElement("template");
   t.innerHTML = html;
   t.content.querySelectorAll(".cols p, .dek").forEach((p) => {
@@ -467,5 +501,12 @@ PAGES.forEach((html, n) => {
       }));
     });
   });
-  PAGES[n] = t.innerHTML;
+  return t.innerHTML;
+};
+MAGS.forEach((m, i) => {
+  m.cover = COVER(m);
+  m.pages = [m.cover, ...m.inside(), BACK(m, MAGS[(i + 1) % MAGS.length])].map(sentences);
 });
+
+/* the pages of the magazine that is open; the flipbook reads this */
+const PAGES = [];

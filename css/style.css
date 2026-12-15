@@ -710,3 +710,119 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .book-scale { top: calc(50% - 30px); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* =====================================================================
+   SIX MAGAZINES ON A RAIL
+   The same masthead on every cover, each in its own colour, like a stack
+   of fashion issues hung on wire hangers.
+   ===================================================================== */
+
+/* ---------- the covers ---------- */
+.vcover { background: #141214; color: #fff; --m: #fff; --cl: #fff; --sh: .34; }
+.v-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,var(--sh)) 0%, transparent 30%, transparent 52%, rgba(0,0,0,calc(var(--sh) * 1.5)) 100%); }
+.v-mast { position: absolute; left: 0; right: 0; top: 6px; z-index: 2; text-align: center; font-family: "Bodoni Moda", "Didot", serif; font-optical-sizing: auto; font-weight: 600; font-size: 206px; line-height: 1; letter-spacing: -.01em; color: var(--m); }
+.vcover .v-date { position: absolute; left: 36px; right: 36px; top: 236px; z-index: 2; display: flex; justify-content: space-between; font: 600 10.5px/1 var(--head); letter-spacing: .22em; text-transform: uppercase; color: var(--cl); }
+.v-lines { position: absolute; left: 36px; top: 276px; width: 200px; z-index: 2; list-style: none; color: var(--cl); }
+.v-lines li { margin-bottom: 16px; }
+.v-lines b { display: block; font: italic 400 29px/1 "Bodoni Moda", serif; letter-spacing: -.01em; margin-bottom: 6px; }
+.v-lines span { display: block; font: 600 10.5px/1.45 var(--head); letter-spacing: .14em; text-transform: uppercase; }
+.v-big { position: absolute; left: 34px; bottom: 86px; z-index: 2; font: 400 84px/.9 "Bodoni Moda", serif; letter-spacing: -.035em; color: var(--cl); }
+.v-big i { font-style: italic; }
+.v-foot { position: absolute; left: 36px; right: 36px; bottom: 30px; z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; font: 600 9.5px/1.4 var(--head); letter-spacing: .16em; text-transform: uppercase; color: var(--cl); text-align: right; }
+.v-foot .barcode { position: static !important; order: 2; width: 74px; height: 46px; border: 5px solid #fff; border-bottom-width: 12px; background: repeating-linear-gradient(90deg, #141214 0 2px, #fff 2px 3px, #141214 3px 4px, #fff 4px 7px, #141214 7px 10px, #fff 10px 11px); }
+.vcover :is(.v-date, .v-lines, .v-big, .v-foot span) { text-shadow: 0 1px 14px rgba(0,0,0,.25); }
+
+/* each issue: its own masthead colour */
+.c-me { --m: #e3243b; }
+.c-gracia { --m: #b3133f; --cl: #2a1618; --sh: 0; }
+.c-gracia .v-shade { background: linear-gradient(90deg, rgba(246,238,228,.94) 0 41%, rgba(246,238,228,0) 64%), linear-gradient(0deg, rgba(246,238,228,.96) 0 25%, rgba(246,238,228,0) 44%), linear-gradient(180deg, rgba(246,238,228,.7) 0 18%, rgba(246,238,228,0) 30%); }
+.c-gracia :is(.v-date, .v-lines, .v-big, .v-foot span) { text-shadow: 0 1px 12px rgba(255,248,240,.7); }
+.c-innov { --m: #fff; }
+.c-on { --m: #f2e21c; }
+.c-adidas { --m: #1e47c8; --sh: .3; }
+.c-adidas .full { transform: scale(1.3); transform-origin: 50% 30%; }
+.c-art .v-lines { left: auto; right: 36px; text-align: right; top: 300px; }
+.c-art { --m: #fff; --sh: .12; }
+
+/* ---------- the back covers: where to go next ---------- */
+.vback { background: #141214; color: #fff; padding: 40px 44px; }
+.vback > .lab { opacity: .6; }
+.vb-next { display: block; margin-top: 120px; padding: 30px 0 28px; border-top: 1px solid rgba(255,255,255,.25); border-bottom: 1px solid rgba(255,255,255,.25); cursor: pointer; }
+.vb-next .lab { opacity: .6; }
+.vb-next b { display: block; margin: 14px 0 18px; font: italic 400 58px/.95 "Bodoni Moda", serif; letter-spacing: -.02em; transition: color .3s, transform .4s cubic-bezier(.2,.7,.2,1); }
+.vb-go { font: 600 11px var(--head); letter-spacing: .16em; text-transform: uppercase; }
+.vb-next:hover b, .vb-next:focus-visible b { color: var(--m); transform: translateX(10px); }
+.vb-rail { margin-top: 26px; font: 600 11px var(--head); letter-spacing: .16em; text-transform: uppercase; color: #fff; border: 1px solid rgba(255,255,255,.4); padding: 13px 16px 12px; transition: background .2s, color .2s; }
+.vb-rail:hover { background: #fff; color: #141214; }
+.vback .v-mast { top: auto; bottom: 64px; font-size: 200px; }
+.vb-colo { position: absolute; left: 44px; bottom: 32px; opacity: .55; }
+.c-innov.vback, .c-art.vback { --m: #ff6fb0; }
+
+/* ---------- the wall with the rail ---------- */
+.rail-room { position: fixed; inset: 0; z-index: 4; overflow: auto hidden; background: radial-gradient(110% 85% at 50% 42%, #fff 0%, #fbfaf8 45%, #eeece8 100%); visibility: hidden; opacity: 0; transition: opacity .5s, visibility 0s .5s; }
+.on-rail .rail-room { visibility: visible; opacity: 1; transition: opacity .5s; }
+.on-rail .stage, .on-rail .label { visibility: hidden; opacity: 0; }
+body:not(.on-rail) .stage { animation: book-in .8s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes book-in { from { opacity: 0; transform: translateY(30px) scale(.94); } }
+
+.rail-head { position: sticky; left: 0; width: min(100vw, 560px); padding: 40px 48px 0; }
+.rail-head h1 { font: 300 46px/1 var(--serif); letter-spacing: -.025em; }
+.rail-head h1 .lab { display: block; margin-bottom: 14px; color: #6b6660; }
+.rail-head h1 i { font-style: italic; }
+.rail-head p { margin-top: 14px; max-width: 330px; font-size: 13px; line-height: 1.5; color: #6b6660; }
+
+.rail { position: relative; width: max-content; min-width: 100%; margin-top: 34px; padding: 0 4vw 30px; }
+.rail .bar { position: absolute; left: 2.5vw; right: 2.5vw; top: calc(var(--tw) * .05); height: 12px; border-radius: 6px; background: linear-gradient(180deg, #7d8389 0%, #f7f8f9 32%, #c2c7cc 58%, #8a9096 82%, #60666c 100%); box-shadow: 0 10px 14px -8px rgba(0,0,0,.3); }
+.rail .bar::before, .rail .bar::after { content: ""; position: absolute; top: -8px; width: 10px; height: 28px; border-radius: 3px; background: linear-gradient(90deg, #8a9096, #eef0f2 45%, #8a9096); }
+.rail .bar::before { left: 22px; } .rail .bar::after { right: 22px; }
+.hangers { list-style: none; display: flex; justify-content: center; }
+
+.hang { position: relative; flex: none; width: calc(var(--tw) * 1.02); transform-origin: 50% calc(var(--tw) * .06); }
+.mag { display: block; width: 100%; position: relative; cursor: pointer; perspective: 1100px; }
+.hanger { position: absolute; left: 50%; top: 0; z-index: 2; width: calc(var(--tw) * 1.2); transform: translateX(-50%); overflow: visible; filter: drop-shadow(0 6px 4px rgba(40,40,40,.18)); pointer-events: none; }
+.hanger .wire { fill: none; stroke: #a3a9ae; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.thumb { display: block; position: relative; width: var(--tw); height: calc(var(--tw) * 4 / 3); margin: calc(var(--tw) * .575) auto 0; transform: rotateY(var(--ry, -12deg)); transform-origin: 50% 0; transition: transform .6s cubic-bezier(.2,.7,.2,1), box-shadow .6s;
+  box-shadow: 2px 1px 0 #fafafa, 3px 1px 0 #d6d6d6, 4px 2px 0 #f2f2f2, 5px 2px 0 #c9c9c9, 0 22px 30px -16px rgba(30,26,22,.45); }
+.thumb::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,.28), transparent 3%), linear-gradient(100deg, rgba(255,255,255,.18), transparent 40%); }
+.thumb-in { position: absolute; left: 0; top: 0; text-align: left; width: 600px; height: 800px; overflow: hidden; transform: scale(var(--ts)); transform-origin: 0 0; }
+.hang:nth-child(3n+2) { --ry: 10deg; }
+.hang:nth-child(3n) { --ry: -4deg; }
+.mag:hover .thumb, .mag:focus-visible .thumb { transform: translateY(-8px) rotateY(0deg); box-shadow: 2px 1px 0 #fafafa, 3px 1px 0 #d6d6d6, 4px 2px 0 #f2f2f2, 5px 2px 0 #c9c9c9, 0 34px 40px -18px rgba(30,26,22,.5); }
+.mag:focus-visible { outline: none; }
+.mag:focus-visible .thumb { outline: 2px solid var(--ink); outline-offset: 6px; }
+.cap { display: block; margin-top: 18px; text-align: center; font-size: 12px; line-height: 1.4; color: #6b6660; transition: color .3s; }
+.cap b { display: block; font-weight: 600; color: var(--ink); letter-spacing: .14em; font-size: 10px; text-transform: uppercase; }
+.hang:hover .cap { color: var(--ink); }
+
+/* the magazine comes off its hanger */
+.taken .thumb { transform: translateY(-40px) scale(1.18) rotateY(0deg); opacity: 0; transition: transform .5s cubic-bezier(.5,0,.3,1), opacity .45s .08s; }
+.leaving .hang:not(.taken) { opacity: .35; transition: opacity .4s; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .on-rail .hang { animation: hang-in 1.3s calc(var(--i) * 90ms + .1s) cubic-bezier(.3,.6,.3,1) both; }
+  .on-rail .hang.swing { animation: swing 1.6s ease-out; }
+  @keyframes hang-in { 0% { opacity: 0; transform: translateY(-50px) rotate(-7deg); } 35% { opacity: 1; transform: rotate(4deg); } 60% { transform: rotate(-2deg); } 80% { transform: rotate(1deg); } 100% { transform: none; } }
+  @keyframes swing { 20% { transform: rotate(2.6deg); } 45% { transform: rotate(-1.8deg); } 70% { transform: rotate(.8deg); } }
+  .live .v-mast { animation: vmast 1.2s cubic-bezier(.16,.8,.2,1) both; }
+  .live :is(.v-date, .v-lines li, .v-big, .v-foot) { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
+  .live .v-date { animation-delay: .25s; }
+  .live .v-lines li:nth-child(1) { animation-delay: .35s; } .live .v-lines li:nth-child(2) { animation-delay: .45s; } .live .v-lines li:nth-child(3) { animation-delay: .55s; }
+  .live .v-big { animation-delay: .5s; } .live .v-foot { animation-delay: .7s; }
+  .live.front .vcover .full, .front.live .vcover > .full { animation: settle 2.4s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes vmast { from { opacity: 0; letter-spacing: .1em; } to { opacity: 1; letter-spacing: -.01em; } }
+}
+
+/* back to the rail */
+.to-rail { position: fixed; left: 28px; top: 24px; z-index: 5; font: 600 10.5px var(--head); letter-spacing: .16em; text-transform: uppercase; color: var(--ink); border: 1px solid rgba(20,18,20,.25); padding: 11px 14px 10px; background: rgba(255,255,255,.6); transition: background .2s, color .2s, opacity .4s; }
+.to-rail:hover { background: var(--ink); color: #fff; }
+.zoomed .to-rail { opacity: 0; pointer-events: none; }
+
+@media (max-width: 760px) {
+  .rail-head { padding: 26px 22px 0; }
+  .rail-head h1 { font-size: 36px; }
+  .rail { margin-top: 26px; padding: 0 calc(50vw - var(--tw) * .55) 24px; }
+  .rail .bar { left: 0; right: 0; }
+  .rail-room { scroll-snap-type: x mandatory; }
+  .hang { scroll-snap-align: center; }
+  .to-rail { left: 12px; top: 12px; }
+}

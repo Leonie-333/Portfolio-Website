@@ -111,7 +111,7 @@
   /* ---------- videos play only while their page is open ---------- */
   setInterval(() => {
     document.querySelectorAll("#book video").forEach((v) => {
-      const open = v.closest(".live") && !v.closest(".bender, .strip");
+      const open = v.closest(".live") && !v.closest(".bender, .strip") && !document.body.classList.contains("on-rail");
       if (open && v.paused) { v.preload = "auto"; v.play().catch(() => {}); }
       if (!open && !v.paused) { v.pause(); v.muted = true; const b = v.parentNode.querySelector(".g-sound"); if (b) { b.setAttribute("aria-pressed", false); b.querySelector("span").textContent = "Sound off"; } }
     });

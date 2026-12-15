@@ -3,32 +3,45 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>lolo: a magazine by Leonie Manola Liechti</title>
-  <meta name="description" content="The portfolio of Leonie Manola Liechti (Lolo), Business Design student at IED Barcelona, as a magazine you can flip through." />
-  <meta property="og:title" content="lolo: a magazine by Leonie Manola Liechti" />
-  <meta property="og:description" content="Four school projects from IED Barcelona, in a magazine you can flip through." />
+  <title>lolo: six magazines by Leonie Manola Liechti</title>
+  <meta name="description" content="The portfolio of Leonie Manola Liechti (Lolo), Business Design student at IED Barcelona, as six magazines on a rail that you can flip through." />
+  <meta property="og:title" content="lolo: six magazines by Leonie Manola Liechti" />
+  <meta property="og:description" content="Four school projects from IED Barcelona, the art and the skills, as six magazines on a rail." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Inter+Tight:wght@400;600;800&family=Oswald:wght@600;700&family=Space+Mono&family=Archivo:wdth,wght@100..125,700..900&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400&family=Bowlby+One&family=Caveat:wght@600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=50" />
+  <link rel="stylesheet" href="css/style.css?v=51" />
 </head>
 <body>
-  <!-- A white gallery room. The magazine is the only thing in it, and the only way around. -->
+  <!-- A white wall with a clothes rail. Six magazines hang on it, one for each part of the work. -->
+  <section class="rail-room" id="railRoom" aria-labelledby="railTitle">
+    <header class="rail-head">
+      <h1 id="railTitle"><span class="lab">Leonie Manola Liechti</span>Six magazines,<br/><i>one rail.</i></h1>
+      <p>Four school projects from IED Barcelona, the art, and me. Take one off the hanger.</p>
+    </header>
+    <div class="rail">
+      <i class="bar" aria-hidden="true"></i>
+      <ul class="hangers" id="hangers"></ul>
+    </div>
+  </section>
+
+  <!-- the magazine that is open: a white gallery room with only the magazine in it -->
   <main class="stage" id="stage">
-    <h1 class="sr">Lolo, the portfolio of Leonie Manola Liechti, as a magazine</h1>
+    <button class="to-rail" id="toRail" data-rail>← Back to the rail</button>
     <div class="book-scale" id="bookScale"><div class="book" id="book" aria-label="The magazine. Use the arrow keys to turn the pages."></div></div>
   </main>
 
   <!-- the small label on the wall next to the piece -->
   <aside class="label" aria-label="About this piece">
-    <p><b>Leonie Manola Liechti</b><br /><i>Lolo</i>, Issue No. 1, 2026<br />Magazine, 26 pages</p>
-    <p class="how"><span class="mouse">Drag a corner to turn the page.<br />Click the boxes, slides and timelines.<br />Double-click to look closer.</span><span class="touch">Swipe to turn the page.<br />Tap the boxes, slides and timelines.<br />Double-tap to look closer.</span></p>
+    <p><b>Leonie Manola Liechti</b><br /><i id="magName">Lolo</i><br />Magazine, 6 pages, 2026</p>
+    <p class="how"><span class="mouse">Drag a corner to turn the page.<br />Click the boxes, photos and timelines.<br />Double-click to look closer.</span><span class="touch">Swipe to turn the page.<br />Tap the boxes, photos and timelines.<br />Double-tap to look closer.</span></p>
     <p class="count" id="folio" aria-live="polite">Cover</p>
   </aside>
 
-  <script src="js/content.js?v=50"></script>
-  <script src="js/flipbook.js?v=50"></script>
-  <script src="js/dive.js?v=50"></script>
-  <script src="js/play.js?v=50"></script>
+  <script src="js/content.js?v=51"></script>
+  <script src="js/flipbook.js?v=51"></script>
+  <script src="js/dive.js?v=51"></script>
+  <script src="js/play.js?v=51"></script>
+  <script src="js/shelf.js?v=51"></script>
 </body>
 </html>
