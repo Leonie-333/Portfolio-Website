@@ -875,3 +875,18 @@ body:not(.on-rail) .stage { animation: book-in .8s cubic-bezier(.2,.7,.2,1) both
   .hang { width: calc(var(--tw) * 1.1); }
   .hangers { padding: 0 calc(50vw - var(--tw) * .55); }
 }
+
+/* ---------- a cool white wall, like the photo ---------- */
+.rail-room { background:
+    linear-gradient(90deg, rgba(60,72,90,.055) 0, rgba(60,72,90,.02) 7.5%, transparent 7.6%),
+    radial-gradient(100% 80% at 65% 15%, #fbfcfd 0%, #f2f4f6 45%, #e7eaee 82%, #dfe3e8 100%); }
+.rail-room::after { opacity: .16; mix-blend-mode: multiply; filter: grayscale(1); }
+.rail .bar { box-shadow: 0 1px 0 rgba(255,255,255,.6), 0 18px 9px -8px rgba(50,62,80,.15), 0 34px 26px -14px rgba(50,62,80,.1); }
+.hanger .cast { stroke: rgba(50,62,80,.24); }
+.thumb, .mag:hover .thumb, .mag:focus-visible .thumb {
+  box-shadow: 1px 1px 0 #f7f8f9, 2px 2px 0 #d3d7dc, 3px 3px 0 #f4f5f7, 4px 4px 0 #c8cdd3, 5px 5px 0 #f1f3f5, 6px 6px 0 #c0c6cc;
+  filter: drop-shadow(16px 20px 16px rgba(50,62,80,.18)) drop-shadow(3px 4px 3px rgba(50,62,80,.1)); }
+.thumb::before { background: linear-gradient(180deg, #c3c8ce, #f8f9fa 45%, #d8dce1); }
+.rail-head h1 .lab, .rail-head p, .cap { color: #66707c; }
+.stage { background: radial-gradient(110% 85% at 55% 30%, #fbfcfd 0%, #f2f4f6 50%, #e4e8ec 100%); }
+body { background: #f2f4f6; }
