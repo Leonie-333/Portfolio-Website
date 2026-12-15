@@ -16,6 +16,8 @@ const PROJECTS = [
   {
     no: "01", theme: "gracia", label: "Street Art Gràcia",
     title: "Letters from Juliet",
+    shots: [["assets/img/projects/gracia/mailbox.jpg", "Juliet's mailbox and the letters, made by IED artists"], ["assets/img/projects/gracia/art-show.jpg", "The posters at the student art show in Gràcia"]],
+    insight: "Posters are street art that stays only for a while. They don't damage the walls, so older neighbours can enjoy them too.",
     kpis: [
       ["1–2", "people who knew IED", "Of everyone I interviewed in Gràcia, only one or two had ever heard of IED. That shocked me, and it made the brief clear: the idea has to make IED visible."],
       ["2", "groups, different needs", "Elderly residents and a large student population. What students enjoy often isn't what older neighbours want, least of all art in public."],
@@ -46,6 +48,8 @@ const PROJECTS = [
   {
     no: "02", theme: "innov", label: "Innovation and Marketing",
     title: "Nude Project × Ganni",
+    shots: [["assets/img/projects/innovation/cycora.jpg", "Ganni in cycora, a polyester made from old clothes"], ["assets/img/projects/innovation/landfill.jpg", "Where most clothes end up: landfill"]],
+    insight: "Recycled doesn't mean it helps. Polyester from bottles still ends in landfill; only clothes made from clothes close the loop.",
     kpis: [
       ["€600", "to start Nude Project", "Two founders started Nude Project in Barcelona in 2019 with 600 euros, and grew it through social media."],
       ["$30M+", "Nude Project revenue", "From 600 euros to over 30 million dollars in revenue, without giving up the community feel."],
@@ -78,6 +82,8 @@ const PROJECTS = [
   {
     no: "03", theme: "on", label: "Technology Evolution",
     title: "On, the next run",
+    shots: [["assets/img/projects/on/opportunities.jpg", "Opportunities for On: greener fabrics, a smaller footprint, powered shoes, running clubs"], ["assets/img/projects/on/runner.jpg", "The runner at the centre of every idea"]],
+    insight: "The future of running is personal: shoes that are scanned, printed and tracked for each runner, and clubs where runners meet.",
     kpis: [
       ["4", "eras of the shoe", "Protection, then specialisation in the 20th century, then global brands and mass production from the eighties, and next: smart, personal shoes."],
       ["&lt;3 kg", "carbon footprint per shoe", "Brands now work with programmes to make shoes with the lowest possible footprint, under 3 kg of carbon. A chance for On."],
@@ -107,6 +113,8 @@ const PROJECTS = [
   {
     no: "04", theme: "adidas", label: "Digital Marketing",
     title: "Adidas, think smaller",
+    shots: [["assets/img/projects/adidas/adidas-feed.jpg", "Adidas on Instagram: stars and campaigns"], ["assets/img/projects/adidas/nude-feed.jpg", "Nude Project: its founders, its people, its process"]],
+    insight: "Adidas shows stars. Nude Project shows the people behind the brand, and that is what makes followers feel close.",
     kpis: [
       ["38.98M", "US visitors, Nov 2025", "Adidas had 38.98 million website visitors in the US in November 2025, and 28.61 million in December."],
       ["68.6%", "visits from mobile", "Most visits come from phones: 68.57% mobile against 30.43% desktop."],
@@ -259,6 +267,8 @@ const feature = (k, n) => {
       ${d[2]}
       <blockquote class="pull tap" data-pop="quote" role="button" tabindex="0">${t === "innov" ? QUOTE : ""}‘${p.quote}’</blockquote>
       <div class="cols keys">${p.story.map(([h, x], i) => `<div class="sec tap" data-pop="sec" role="button" tabindex="0" aria-label="Read: ${h}"><h4>${h}</h4><p class="short">${p.short[i]}</p><p class="full" hidden>${x}</p><span class="more">Read more +</span></div>`).join("")}</div>
+      <div class="shots">${p.shots.map(([src, cap]) => `<figure class="tap" data-pop="slide" role="button" tabindex="0" aria-label="Open photo: ${cap}"><img src="${src}" alt="${cap}" draggable="false" /><figcaption>${cap}</figcaption></figure>`).join("")}</div>
+      <p class="insight"><b>Insight</b>${p.insight}</p>
       ${PLAY[t]}
       ${num(n + 2, p.label)}
     </div>`,
@@ -306,21 +316,36 @@ const SIGNATURE = `<svg class="sign" viewBox="0 -10 578 357" fill="none" stroke=
 const PAGES = [
   /* 0: cover: the graffiti leopard as a poster. Move the mouse over it. */
   `<div class="pg cover poster">
-    <div class="ovals" aria-hidden="true"><i></i><i></i></div>
+    <svg class="pstar" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 3 L61.5 37 L97 38 L68.5 59.5 L79 95 L50 74 L21 95 L31.5 59.5 L3 38 L38.5 37 Z"/></svg>
     <img class="cat" src="assets/img/leopard-cut.png" alt="Graffiti stencil of a roaring leopard" draggable="false" />
     <div class="grain" aria-hidden="true"></div>
-    <div class="lab top"><span>Issue No. 1</span><span>Leonie Manola Liechti</span><span>Winter 2026</span></div>
+    <i class="reg h" aria-hidden="true"></i><i class="reg v" aria-hidden="true"></i><i class="frame" aria-hidden="true"></i>
+    <h2 class="word" aria-label="lolo"><span>l</span><span>o</span><span>l</span><span>o</span><span>.</span></h2>
     <ul class="lines-c">
-      <li><b>Four projects</b> from IED Barcelona</li>
+      <li><b>Four projects</b></li><li>from IED Barcelona</li>
       <li>Street art for Gràcia</li><li>Ganni's fabric for the future</li><li>On, the next run</li><li>Adidas, think smaller</li>
     </ul>
-    <h2 class="word">lolo</h2>
+    <p class="info">Issue<br/>No. 1<br/>Leonie<br/>Manola<br/>Liechti<br/>Winter<br/>2026</p>
   </div>`,
 
-  /* 1: the eye, with the sentence over it */
-  `<div class="pg photo">${full("assets/img/lolo-eye.jpg", "Close-up of an eye", "bw")}
-    <p class="over">‘I need to<br/>soak up<br/>ideas and<br/>new things.<br/>You don’t<br/>get that by<br/>staying in<br/>a bubble<br/>all day’</p>
-    <div class="by">A$AP Rocky</div>
+  /* 1: about me */
+  `<div class="pg flow hello">
+    <div class="lab">About me</div>
+    <h2>Hello, I'm Leonie.</h2>
+    <p class="dek">Lolo for short. I grew up in Zürich, and I study Business Design at IED Barcelona.</p>
+    <dl class="me">
+      <div><dt>From</dt><dd>Zürich, Switzerland</dd></div>
+      <div><dt>Studies</dt><dd>Business Design, IED Barcelona</dd></div>
+      <div><dt>Good at</dt><dd>Research, strategy and marketing plans</dd></div>
+      <div><dt>Off duty</dt><dd>Graffiti, surfing and riding</dd></div>
+    </dl>
+    <div class="cols">
+      <p>This issue is about my school work. Four projects from this year: a street art project for the neighbourhood of Gràcia, two brands that innovate in very different ways, the future of the running shoe brand On, and a close look at Adidas online.</p>
+      <p>Looking back, all four come back to the same thing: people, and the communities they build. Each feature gives you the story in short, the numbers that matter and what I found out. The whole paper is one click away.</p>
+      <p>Outside school I paint. The art is on pages 21 and 22.</p>
+    </div>
+    ${STAR}
+    ${num(1, "About me")}
   </div>`,
 
   /* 2: contents */
@@ -328,7 +353,7 @@ const PAGES = [
     <div class="lab">In this issue</div>
     <h2>Contents</h2>
     <ol>
-      <li data-goto="4"><b>04</b><span>Hello<small>A letter from Leonie</small></span></li>
+      <li data-goto="1"><b>01</b><span>About me<small>Hello, I'm Leonie</small></span></li>
       <li data-goto="5"><b>05</b><span>Letters from Juliet<small>Street Art Gràcia</small></span></li>
       <li data-goto="9"><b>09</b><span>Nude Project × Ganni<small>Innovation and Marketing</small></span></li>
       <li data-goto="13"><b>13</b><span>On, the next run<small>Technology Evolution</small></span></li>
@@ -345,18 +370,10 @@ const PAGES = [
     <div class="lab cap">Out of the bubble</div>
   </div>`,
 
-  /* 4: hello */
-  `<div class="pg flow hello">
-    <div class="lab">Editor's letter</div>
-    <h2>Hello, I'm Leonie.</h2>
-    <p class="dek">Lolo for short. I grew up in Zürich, and I study Business Design at IED Barcelona.</p>
-    <div class="cols">
-      <p>This issue is about my school work. Four projects from this year: a street art project for the neighbourhood of Gràcia, two brands that innovate in very different ways, the future of the running shoe brand On, and a close look at Adidas online.</p>
-      <p>Looking back, all four come back to the same thing: people, and the communities they build. Each feature gives you the story in short, and the whole presentation is one click away.</p>
-      <p>Outside school I paint, surf and ride. The art is on pages 21 and 22.</p>
-    </div>
-    <figure class="pic"><img class="in-me" src="assets/img/rider.jpg" alt="A rider on a dapple grey horse at a canter. Go inside" role="button" tabindex="0" draggable="false" /><span class="tag">Go inside +</span><figcaption class="lab">Out riding</figcaption></figure>
-    ${num(4, "Hello")}
+  /* 4: the eye, with the sentence over it */
+  `<div class="pg photo">${full("assets/img/lolo-eye.jpg", "Close-up of an eye", "bw")}
+    <p class="over">‘I need to<br/>soak up<br/>ideas and<br/>new things.<br/>You don’t<br/>get that by<br/>staying in<br/>a bubble<br/>all day’</p>
+    <div class="by">A$AP Rocky</div>
   </div>`,
 
   /* 5 to 20: the four projects, four pages each */
