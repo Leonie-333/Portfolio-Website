@@ -1,87 +1,163 @@
 /* =========================================================
    LOLO MAGAZINE: everything you'd want to edit lives here.
+   The issue is about the school work: four projects from
+   IED Barcelona, four pages each. The art gets two pages.
    ========================================================= */
 
 const ART_SITE = "https://leonie-manola-art.com";
 const INSTAGRAM = "leonie.manola";
 
-/* ---- Your projects -------------------------------------
-   One magazine page each: a picture of the first slide, a
-   short summary, and a link that opens the whole PDF.
-   PDFs live in papers/, slide pictures in assets/img/projects/. */
+/* ---- The four projects ---------------------------------
+   Each one is a feature of four pages:
+   1. a big picture   2. title, intro and the brief
+   3. the story, with a quote   4. slides from the presentation and the PDF.
+   Slide pictures live in assets/img/projects/<folder>/, PDFs in papers/. */
 const PROJECTS = [
   {
-    title: "Street Art Gràcia",
-    subject: "Social science and design thinking, May 2026",
-    summary: "How can street art bring a neighbourhood and its design school closer together? I interviewed people in Gràcia, young and old, and turned what I heard into a poster project inspired by the Letters to Juliet in Verona: small motivational posters that make you stop for a minute.",
-    file: "papers/street-art-gracia.pdf",
-    cover: "assets/img/projects/street-art-gracia.jpg",
+    no: "01", tone: "pink", label: "Street Art Gràcia",
+    title: "Letters from Juliet",
+    dek: "How can street art bring a neighbourhood and its design school closer together? I asked the people of Gràcia, young and old.",
+    meta: [["Course", "Social Science and Design Thinking"], ["Place", "Gràcia, Barcelona"], ["Date", "May 2026"]],
+    brief: [
+      "Gràcia is home to elderly residents and a large student population, and they rarely want the same things, least of all from art in public. Many older neighbours see street art as vandalism.",
+      "The challenge was to create something both generations read as art: something that brings the neighbourhood together, and closer to IED.",
+    ],
+    story: [
+      ["Research", "I interviewed locals and students. Most of them, young and old, did not really know what street art is about or what it can give a neighbourhood. Older residents thought of the graffiti that damages their homes. What everyone shared: sitting in the sun, and walking to the plazas to meet friends. And hardly anyone had heard of IED."],
+      ["The idea", "In Verona, people from all over the world write letters to Juliet, and the Secretaries of Juliet write back. I turned that into posters: small motivational letters on the walls of Gràcia, a reason to stop for a minute, take a breath and be in the moment. The posters also invite the neighbourhood to art events organised by the students."],
+      ["What came of it", "A storyboard, prototypes tested on the wall, the poster series and exhibitions with IED. Next: a street art and graffiti club, and an events club for IED students."],
+    ],
+    quote: "Street art gives a voice to the unheard and a way to give something back to Gràcia.",
+    opener: { src: "assets/img/projects/gracia/opener.jpg", pos: "50% 50%", alt: "The Letters for Juliet poster on a stone wall in Gràcia" },
+    slides: [
+      ["assets/img/projects/gracia/11.jpg", "The project: posters as temporary street art"],
+      ["assets/img/projects/gracia/09.jpg", "Storyboard"],
+      ["assets/img/projects/gracia/13.jpg", "Testing on the wall"],
+      ["assets/img/projects/gracia/12.jpg", "Art exhibitions with IED"],
+    ],
+    file: "papers/street-art-gracia.pdf", pages: 15,
   },
   {
-    title: "Innovation and Marketing",
-    subject: "Nude Project and Ganni, January 2026",
-    summary: "Two fashion brands, two ways to innovate. Nude Project's Berlin store feels like a private apartment with a piano and an arcade. Ganni uses Cycora, a polyester made from old clothes. I compare both, then build a marketing plan for Ganni's fabric.",
-    file: "papers/innovation-marketing.pdf",
-    cover: "assets/img/projects/innovation-marketing.jpg",
+    no: "02", tone: "blue", label: "Innovation and Marketing",
+    title: "Nude Project × Ganni",
+    dek: "Two fashion brands, two ways to innovate: a store that feels like a home, and a polyester made from old clothes.",
+    meta: [["Course", "Innovation and Marketing"], ["Brands", "Nude Project, Ganni"], ["Date", "January 2026"]],
+    brief: [
+      "Nude Project started in Barcelona in 2019 with 600 euros and passed 30 million in revenue in 2023. Its Berlin flagship is built like a private apartment, with a real piano, an arcade machine, a photobooth and art on the walls.",
+      "Ganni, from Copenhagen, signed an agreement in 2025 for cycora, a polyester made entirely from discarded clothes. It replaces over a fifth of the brand's virgin and bottle-recycled polyester.",
+    ],
+    story: [
+      ["The analysis", "For each brand I looked at what pushed it to innovate, placed the innovation in Larry Keeley's ten types, compared the business model before and after, and weighed the risks. Berlin is an adjacent innovation. Cycora is disruptive, even radical: 98% of recycled polyester comes from plastic bottles, a one-way cycle that ends in landfill."],
+      ["My verdict", "The most impressive is Nude Project's store, because it puts community first and selling second. But Nude Project already markets itself through it, while Ganni's customers mostly don't know cycora exists."],
+      ["The marketing plan", "So the plan is for Ganni: 30% more awareness of cycora and 5% more sales in six months. Two personas, Emma, a law student in Barcelona, and Giuliano, a football player of 20. The four Ps, strategies for awareness, acquisition, service and loyalty, and a timetable for the year."],
+    ],
+    quote: "Customers are not shoppers. They are guests.",
+    opener: { src: "assets/img/projects/innovation/opener.jpg", pos: "50% 50%", alt: "A roaring leopard, from the cover of the presentation" },
+    slides: [
+      ["assets/img/projects/innovation/17.jpg", "Cycora, the polyester made from old clothes"],
+      ["assets/img/projects/innovation/15.jpg", "Recycled does not mean it helps"],
+      ["assets/img/projects/innovation/29.jpg", "Target persona"],
+      ["assets/img/projects/innovation/36.jpg", "Timetable for the plan"],
+    ],
+    file: "papers/innovation-marketing.pdf", pages: 47,
   },
   {
-    title: "Technology Evolution",
-    subject: "On, Swiss running shoes",
-    summary: "Where does On go next? I follow the running shoe from simple protection to smart insoles, collect signals from inside and outside the industry, and map the opportunities for On: recycled fabrics, a lower carbon footprint, wearable robotics and running clubs.",
-    file: "papers/technology-evolution-on.pdf",
-    cover: "assets/img/projects/technology-evolution-on.jpg",
+    no: "03", tone: "pink", label: "Technology Evolution",
+    title: "On, the next run",
+    dek: "Where does the Swiss running shoe go next? From simple protection to smart insoles, a map of what's coming for On.",
+    meta: [["Course", "Technology Evolution"], ["Brand", "On, Zürich"], ["Method", "Signals and mapping"]],
+    brief: [
+      "On earned its place next to Nike and Adidas by being different. I started with its business model, then followed the shoe through history: from a barrier against the ground, to shoes made for each sport in the 20th century, to global brands and mass production from the eighties on.",
+    ],
+    story: [
+      ["Signals", "Then I collected signals. Aetrex's FitAI matches foot to shoe with 3D scans and AI. Adidas and Allbirds made the carbon footprint a performance number. Smart insoles turn shoes into platforms that track gait and the risk of injury. And from other industries: cars that are always online, and AI chatbots that shape what people buy."],
+      ["Opportunities", "Five findings became five opportunities for On: more sustainable fabrics, a shoe with a footprint under 3 kg, powered shoes as wearable robotics for everyday people, running clubs as a home for the brand, and midsoles printed for each runner's stride. I mapped them by time horizon and against the ten types of innovation."],
+    ],
+    quote: "Room for improvement is not a weakness. It is a chance to change how the industry thinks.",
+    opener: { src: "assets/img/projects/on/opener.jpg", pos: "50% 50%", alt: "A runner at dusk, the cover of the On presentation" },
+    slides: [
+      ["assets/img/projects/on/11.jpg", "Opportunities for On"],
+      ["assets/img/projects/on/07.jpg", "Signals"],
+      ["assets/img/projects/on/12.jpg", "Mapping"],
+      ["assets/img/projects/on/05.jpg", "Shoe industry evolution"],
+    ],
+    file: "papers/technology-evolution-on.pdf", pages: 17,
   },
   {
-    title: "Digital Marketing",
-    subject: "Adidas, January 2026",
-    summary: "A close look at how Adidas talks to people online: audience, personas, search and the You Got This campaign. My conclusion is fewer polished ads and more real content, made with small communities and young creators.",
-    file: "papers/digital-marketing-adidas.pdf",
-    cover: "assets/img/projects/digital-marketing-adidas.jpg",
+    no: "04", tone: "blue", label: "Digital Marketing",
+    title: "Adidas, think smaller",
+    dek: "One of the biggest followings in fashion and 38 million visitors. So why does Adidas feel so far away?",
+    meta: [["Course", "Digital Marketing"], ["Brand", "Adidas"], ["Date", "January 2026"]],
+    brief: [
+      "Since 2021 Adidas has followed its strategy Own the Game: sell directly, personalise with app data, win search and campaign on social media. I looked at its audience and personas, its search strategy and the You Got This campaign of 2025, made for 18 to 34-year-olds who feel the pressure to perform.",
+    ],
+    story: [
+      ["The analysis", "The numbers are strong: over 20 million visits from organic search, and direct sales up 11%. But the engagement is thin. High bounce rates and few registrations show a brand that leans on promotion instead of real connection. Adidas has fans, but no community that talks to it every day."],
+      ["The recommendation", "Learn from Nude Project, whose story is told by its founders and shares the creative process with its community. Adidas could show its designers, creatives and the people who make the shoes, work with small communities and young creators, and spend less on perfect ads."],
+    ],
+    quote: "Adidas needs to start thinking smaller.",
+    opener: { src: "assets/img/projects/adidas/opener.jpg", pos: "50% 50%", alt: "Two football players face to face, the cover of the Adidas presentation" },
+    slides: [
+      ["assets/img/projects/adidas/09.jpg", "The You Got This campaign, 2025"],
+      ["assets/img/projects/adidas/07.jpg", "Digital strategy"],
+      ["assets/img/projects/adidas/13.jpg", "What is missing: Adidas and Nude Project"],
+      ["assets/img/projects/adidas/11.jpg", "Strategy analysis"],
+    ],
+    file: "papers/digital-marketing-adidas.pdf", pages: 15,
   },
 ];
-
-/* ---- Your videos ---------------------------------------
-   Put upright videos (mp4) in assets/video/ and write the path
-   here, e.g. file: "assets/video/surf.mp4". Three fit the page. */
-const VIDEOS = [
-  { title: "Video one", file: "" },
-  { title: "Video two", file: "" },
-  { title: "Video three", file: "" },
-];
-
-/* The sentence on page 5. */
-const SENTENCE = "I need to soak up ideas and new things. You don't get that by staying in a bubble all day";
 
 /* ========================================================= */
 
 const link = (href, text, cls = "") =>
   `<a class="${cls}" href="${href}" target="_blank" rel="noopener">${text}</a>`;
 const num = (n, section = "") =>
-  `<div class="num ${n % 2 ? "l" : "r"}"><b>${n}</b><span>${section}</span></div>`;
+  `<div class="num ${n % 2 ? "l" : "r"}"><b>${n}</b><span>Lolo${section ? " / " + section : ""}</span></div>`;
 const full = (src, alt, cls = "") =>
-  `<img class="full in-me ${cls}" src="${src}" alt="${alt}. Go inside" role="button" tabindex="0" draggable="false" /><span class="type tag">go inside +</span>`;
+  `<img class="full in-me ${cls}" src="${src}" alt="${alt}. Go inside" role="button" tabindex="0" draggable="false" /><span class="tag">Go inside +</span>`;
 
 /* Going inside the pictures: each one opens into the next, and the last into the first.
    x and y: the spot the camera flies to, from 0 (left, top) to 1 (right, bottom). */
 const DIVES = [
   { src: "assets/img/lolo-eye.jpg", name: "Look closer.", x: 0.509, y: 0.497 },
-  { src: "assets/img/lolo-wall.jpg", name: "Lolo at the wall.", x: 0.608, y: 0.43 },
-  { src: "assets/img/cans.jpg", name: "The cans.", x: 0.2, y: 0.555 },
+  { src: "assets/img/ships.jpg", name: "Out of the bubble.", x: 0.265, y: 0.645 },
+  { src: "assets/img/horses.jpg", name: "The herd.", x: 0.43, y: 0.255 },
+  { src: "assets/img/rider.jpg", name: "Out riding.", x: 0.735, y: 0.395 },
   { src: "assets/img/art/le-tigreee.jpg", name: "Le Tigreee.", x: 0.356, y: 0.247, art: true },
   { src: "assets/img/art/shaka.jpg", name: "Shaka.", x: 0.46, y: 0.634, art: true },
   { src: "assets/img/art/free-spirit.jpg", name: "Free Spirit.", x: 0.475, y: 0.36, art: true },
 ];
 
-const project = (n) => {
-  const p = PROJECTS[n - 12];
-  return `<div class="pg project ${n % 2 ? "low" : ""}">
-    <a class="slide-pic" href="${p.file}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${p.cover}" alt="" draggable="false" /></a>
-    <h3>${p.title}</h3>
-    <div class="type sub">${p.subject}</div>
-    <div class="cols"><p>${p.summary}</p></div>
-    ${link(p.file, "Open the presentation ↗", "go")}
-    ${num(n, "projects")}
-  </div>`;
+/* the four pages of one project, starting on a left-hand page */
+const feature = (k, n) => {
+  const p = PROJECTS[k];
+  return [
+    `<div class="pg photo opener">
+      <img class="full" src="${p.opener.src}" style="object-position:${p.opener.pos}" alt="${p.opener.alt}" draggable="false" />
+      <div class="big-no">${p.no}</div>
+      ${num(n, p.label)}
+    </div>`,
+    `<div class="pg flow feat ${p.tone}">
+      <div class="lab kick"><span>The work</span><span>${p.no} / 04</span></div>
+      <div class="lab what">${p.label}</div>
+      <h3>${p.title}</h3>
+      <p class="dek">${p.dek}</p>
+      <dl class="meta">${p.meta.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>
+      <div class="cols lead"><h4>The brief</h4>${p.brief.map((x) => `<p>${x}</p>`).join("")}</div>
+      ${num(n + 1, p.label)}
+    </div>`,
+    `<div class="pg flow story ${p.tone}">
+      <blockquote class="pull">‘${p.quote}’</blockquote>
+      <div class="cols">${p.story.map(([h, t]) => `<h4>${h}</h4><p>${t}</p>`).join("")}</div>
+      ${num(n + 2, p.label)}
+    </div>`,
+    `<div class="pg flow plates ${p.tone}">
+      <div class="lab">From the presentation</div>
+      <div class="grid">${p.slides.map(([src, cap], i) => `<figure><img src="${src}" alt="${cap}" draggable="false" /><figcaption><b>${i + 1}</b>${cap}</figcaption></figure>`).join("")}</div>
+      <div class="pdf">${link(p.file, "Open the presentation ↗", "go")}<span class="lab">PDF, ${p.pages} pages</span></div>
+      ${num(n + 3, p.label)}
+    </div>`,
+  ];
 };
 
 const APPS = {
@@ -92,9 +168,6 @@ const APPS = {
 };
 const app = (key, name, note) => `<li>${APPS[key]}<b>${name}</b><span class="type">${note}</span></li>`;
 
-const video = (v) => `<figure>${v.file
-  ? `<video src="${v.file}" controls playsinline preload="metadata"></video>`
-  : `<div class="frame"></div>`}<figcaption class="type">${v.file ? v.title : v.title + ", coming soon"}</figcaption></figure>`;
 
 /* Your own signature, traced from the video of you signing a canvas (same lines as on your art website). */
 const SIGNATURE = `<svg class="sign" viewBox="0 -10 578 357" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Signed: LOLO">
@@ -112,165 +185,126 @@ const SIGNATURE = `<svg class="sign" viewBox="0 -10 578 357" fill="none" stroke=
   <path d="M491 140 C490.8 136.5 489.5 123.5 490 119 C490.5 114.5 493.3 116 494 113 C494.7 110 492 105.5 494 101 C496 96.5 502.8 88.8 506 86 C509.2 83.2 512.2 81.7 513 84 C513.8 86.3 512.8 95.7 511 100 C509.2 104.3 504.7 108 502 110 C499.3 112 496.2 111.7 495 112"/>
   <path d="M492 141 C493.3 140.7 489.5 144.8 500 139 C510.5 133.2 543.5 113.5 555 106 C566.5 98.5 566.5 96.8 569 94 C571.5 91.2 570.8 90.3 570 89 C569.2 87.7 567.7 86.3 564 86 C560.3 85.7 556.7 84.5 548 87 C539.3 89.5 518 98.7 512 101"/></svg>`;
 
+
 /* ---- The pages, in order. 0 is the cover. ----
    Odd numbers are left-hand pages, even numbers right-hand pages.
    Keep the total number of pages even.                          */
 const PAGES = [
   /* 0: cover */
-  `<div class="pg cover">
-    <h2>portfolio</h2>
-    <img class="cat" src="assets/img/cover-leopard.jpg" alt="Black stencil of a roaring leopard" draggable="false" />
-    <div class="type strapline"><span>Leonie Manola Liechti</span><span>No. 1, winter 2026</span></div>
-    <ul>
-      <li><b>graffiti</b>walls, canvases, letters</li>
-      <li><b>four projects</b>from street art to running shoes</li>
-      <li><b>video</b>cut in CapCut</li>
+  `<div class="pg photo cover">
+    <img class="full" src="assets/img/horses.jpg" alt="A row of horses at a fence under a cloudy sky" draggable="false" />
+    <div class="shade"></div>
+    <div class="lab top"><span>Issue No. 1</span><span>The portfolio of Leonie Manola Liechti</span><span>Winter 2026</span></div>
+    <h2 class="mast">LOLO</h2>
+    <ul class="side">
+      <li><b>Street art</b><b class="hl">for Gràcia</b></li>
+      <li><b>Ganni's fabric</b><b class="hl">for the future</b></li>
+      <li><b>On,</b><b class="hl">the next run</b></li>
+      <li><b>Adidas,</b><b class="hl">think smaller</b></li>
     </ul>
+    <p class="main"><b>Four projects</b><b class="hl">from IED</b><b class="hl">Barcelona</b><span>Business design, one project at a time</span></p>
     ${SIGNATURE}
   </div>`,
 
-  /* 1 */
-  `<div class="pg">${full("assets/img/lolo-eye.jpg", "Close-up of an eye", "bw")}
+  /* 1: the eye, with the sentence over it */
+  `<div class="pg photo">${full("assets/img/lolo-eye.jpg", "Close-up of an eye", "bw")}
     <p class="over">‘I need to<br/>soak up<br/>ideas and<br/>new things.<br/>You don’t<br/>get that by<br/>staying in<br/>a bubble<br/>all day’</p>
     <div class="by">A$AP Rocky</div>
   </div>`,
 
   /* 2: contents */
-  `<div class="pg contents">
-    <h2>inside</h2>
+  `<div class="pg flow contents">
+    <div class="lab">In this issue</div>
+    <h2>Contents</h2>
     <ol>
-      <li data-goto="4"><b>4</b><span>graffiti, surf and horses</span></li>
-      <li data-goto="5"><b>5</b><span>out of the bubble</span></li>
-      <li data-goto="7"><b>7</b><span>six questions</span></li>
-      <li data-goto="10"><b>10</b><span>the art</span></li>
-      <li data-goto="11"><b>11</b><span>projects</span></li>
-      <li data-goto="16"><b>16</b><span>tools</span></li>
-      <li data-goto="17"><b>17</b><span>video</span></li>
-      <li data-goto="20"><b>20</b><span>write to me</span></li>
+      <li data-goto="4"><b>04</b><span>Hello<small>A letter from Leonie</small></span></li>
+      <li data-goto="5"><b>05</b><span>Letters from Juliet<small>Street Art Gràcia</small></span></li>
+      <li data-goto="9"><b>09</b><span>Nude Project × Ganni<small>Innovation and Marketing</small></span></li>
+      <li data-goto="13"><b>13</b><span>On, the next run<small>Technology Evolution</small></span></li>
+      <li data-goto="17"><b>17</b><span>Adidas, think smaller<small>Digital Marketing</small></span></li>
+      <li data-goto="21"><b>21</b><span>The art<small>On the weekends</small></span></li>
+      <li data-goto="23"><b>23</b><span>Skills<small>Methods and tools</small></span></li>
+      <li data-goto="24"><b>24</b><span>Write to me<small>Contact</small></span></li>
     </ol>
-    <div class="strip-pics">
-      <img src="assets/img/lolo-wall.jpg" alt="" draggable="false" /><img src="assets/img/cans.jpg" alt="" draggable="false" /><img src="assets/img/art/shaka.jpg" alt="" draggable="false" />
-    </div>
-    ${num(2, "portfolio")}
+    ${num(2, "Contents")}
   </div>`,
 
   /* 3 */
-  `<div class="pg">${full("assets/img/lolo-wall.jpg", "Lolo from behind at a grey wall, filming a spray-painted poster, spray cans on the ground")}</div>`,
-
-  /* 4: about */
-  `<div class="pg about">
-    <h2><span>graffiti</span><span>surf &amp;</span><span>horses</span></h2>
-    <p class="intro">Leonie Manola Liechti paints her world in loud colours. Lolo for short.</p>
-    <div class="cols"><p>She is a graffiti artist from Zürich and a student at IED Barcelona. Her surfaces are walls, canvases and letters, and her tools are spray cans, stencils, brushes and whatever the day brings.</p><p>When she isn't painting, she's surfing or out riding horses. The ocean is where she resets. Riding keeps her grounded, patient and close to nature.</p></div>
-    ${num(4, "about")}
+  `<div class="pg photo ships">${full("assets/img/ships.jpg", "Red tankers on a deep blue sea, seen from a plane")}
+    <div class="lab cap">Out of the bubble</div>
   </div>`,
 
-  /* 5: the sentence */
-  `<div class="pg said">
-    <p>‘${SENTENCE}’</p>
-    <div class="by">A$AP Rocky</div>
-    ${num(5)}
-  </div>`,
-
-  /* 6 */
-  `<div class="pg">${full("assets/img/art/le-tigreee.jpg", "Painting of a tiger on hot pink with the words Well hello")}</div>`,
-
-  /* 7: six questions */
-  `<div class="pg ask">
-    <h2>six<br/>questions</h2>
+  /* 4: hello */
+  `<div class="pg flow hello">
+    <div class="lab">Editor's letter</div>
+    <h2>Hello, I'm Leonie.</h2>
+    <p class="dek">Lolo for short. I grew up in Zürich, and I study Business Design at IED Barcelona.</p>
     <div class="cols">
-      <p><b>Who is Lolo?</b> Leonie Manola Liechti. I'm a graffiti artist from Zürich and a student at IED Barcelona.</p>
-      <p><b>What do you paint?</b> My world, in loud colours. Walls, canvases and letters.</p>
-      <p><b>What with?</b> Spray cans, stencils, brushes and whatever the day brings.</p>
-      <p><b>And when you're not painting?</b> I'm surfing or out riding horses.</p>
-      <p><b>Why the ocean?</b> It's where I reset.</p>
-      <p><b>Why horses?</b> Riding keeps me grounded, patient and close to nature.</p>
+      <p>This issue is about my school work. Four projects from this year: a street art project for the neighbourhood of Gràcia, two brands that innovate in very different ways, the future of the running shoe brand On, and a close look at Adidas online.</p>
+      <p>Looking back, all four come back to the same thing: people, and the communities they build. Each feature gives you the story in short, and the whole presentation is one click away.</p>
+      <p>Outside school I paint, surf and ride. The art is on pages 21 and 22.</p>
     </div>
-    ${num(7, "about")}
+    <figure class="pic"><img class="in-me" src="assets/img/rider.jpg" alt="A rider on a dapple grey horse at a canter. Go inside" role="button" tabindex="0" draggable="false" /><span class="tag">Go inside +</span><figcaption class="lab">Out riding</figcaption></figure>
+    ${num(4, "Hello")}
   </div>`,
 
-  /* 8 */
-  `<div class="pg">${full("assets/img/art/shaka.jpg", "Painting of a surfer above a dark wave")}</div>`,
+  /* 5 to 20: the four projects, four pages each */
+  ...feature(0, 5),
+  ...feature(1, 9),
+  ...feature(2, 13),
+  ...feature(3, 17),
 
-  /* 9 */
-  `<div class="pg plate-page">
-    <img class="in-me" src="assets/img/art/free-spirit.jpg" alt="Pink painting of a surfer with the words Free Spirit. Go inside" role="button" tabindex="0" draggable="false" /><span class="type tag">go inside +</span>
-    <div class="type">Free Spirit. Before it: Shaka, page 8, and Le Tigreee, page 6.</div>
-    ${num(9, "art")}
+  /* 21 */
+  `<div class="pg photo">${full("assets/img/art/le-tigreee.jpg", "Painting of a tiger on hot pink with the words Well hello")}</div>`,
+
+  /* 22: the art */
+  `<div class="pg flow art">
+    <div class="lab">On the weekends</div>
+    <h2>The art</h2>
+    <p class="dek">Outside school I paint: spray paint, stencils, collage and a little glitter. Every canvas is an original, signed and painted by hand.</p>
+    <div class="pair">
+      <figure><img class="in-me" src="assets/img/art/shaka.jpg" alt="Painting of a surfer above a dark wave. Go inside" role="button" tabindex="0" draggable="false" /><figcaption class="lab">Shaka</figcaption></figure>
+      <figure><img class="in-me" src="assets/img/art/free-spirit.jpg" alt="Pink painting of a surfer with the words Free Spirit. Go inside" role="button" tabindex="0" draggable="false" /><figcaption class="lab">Free Spirit</figcaption></figure>
+    </div>
+    <div class="pdf">${link(ART_SITE, "See all the paintings ↗", "go")}<span class="lab">leonie-manola-art.com</span></div>
+    ${num(22, "Art")}
   </div>`,
 
-  /* 10: the art */
-  `<div class="pg black art-page">
-    <h2>art</h2>
-    <p class="intro">Spray paint, stencils, collage and a little glitter. Every canvas is an original, signed and painted by hand.</p>
-    ${link(ART_SITE, "See all the paintings ↗", "go")}
-    <div class="type addr">leonie-manola-art.com</div>
-    ${num(10, "art")}
-  </div>`,
-
-  /* 11: projects */
-  `<div class="pg pink school">
-    <h2>school<br/>work</h2>
-    <p class="intro">Four projects from IED Barcelona. A short summary of each, and the whole presentation one click away.</p>
-    <ol>
-      <li data-goto="12"><b>12</b><span>Street Art Gràcia</span></li>
-      <li data-goto="13"><b>13</b><span>Innovation and Marketing</span></li>
-      <li data-goto="14"><b>14</b><span>Technology Evolution</span></li>
-      <li data-goto="15"><b>15</b><span>Digital Marketing</span></li>
-    </ol>
-    ${num(11, "projects")}
-  </div>`,
-
-  /* 12 to 15: one project per page */
-  project(12),
-  project(13),
-  project(14),
-  project(15),
-
-  /* 16: tools */
-  `<div class="pg tools">
-    <h2>tools</h2>
-    <ul>
+  /* 23: skills */
+  `<div class="pg flow skills">
+    <div class="lab">Skills</div>
+    <h2>Methods<br/>and tools</h2>
+    <ul class="methods">
+      <li>Design thinking</li><li>Interviews and field research</li><li>Business Model Canvas</li>
+      <li>Personas and segmentation</li><li>Trends and signals</li><li>Marketing plans and the four Ps</li>
+    </ul>
+    <ul class="apps">
       ${app("figma", "Figma", "the favourite")}
       ${app("ps", "Photoshop", "Adobe")}
       ${app("ai", "Illustrator", "Adobe")}
       ${app("capcut", "CapCut", "for video")}
     </ul>
-    ${num(16, "skills")}
+    ${num(23, "Skills")}
   </div>`,
 
-  /* 17: video */
-  `<div class="pg black vid">
-    <h2>video</h2>
-    <p class="intro">I love it. I cut mine in CapCut.</p>
-    ${num(17, "video")}
-  </div>`,
-
-  /* 18: the videos */
-  `<div class="pg black reel">
-    <div class="videos">${VIDEOS.slice(0, 3).map(video).join("")}</div>
-    ${num(18, "video")}
-  </div>`,
-
-  /* 19 */
-  `<div class="pg">${full("assets/img/cans.jpg", "Spray cans on a purple bag on a paint-covered floor")}</div>`,
-
-  /* 20: contact */
-  `<div class="pg hello">
-    <h2>write<br/>to me</h2>
-    <p class="intro">For a wall, a canvas or just a hello.</p>
+  /* 24: contact */
+  `<div class="pg flow write">
+    <div class="lab">Contact</div>
+    <h2>Write<br/>to me</h2>
+    <p class="dek">For a project, an internship or just a hello.</p>
     <div class="lines">
-      ${link(ART_SITE + "/contact", "<span class='type'>Write</span>Contact form ↗")}
-      ${link("https://instagram.com/" + INSTAGRAM, "<span class='type'>Instagram</span>@" + INSTAGRAM + " ↗")}
-      ${link(ART_SITE, "<span class='type'>Art</span>leonie-manola-art.com ↗")}
+      ${link(ART_SITE + "/contact", "<span class='lab'>Write</span>Contact form ↗")}
+      ${link("https://instagram.com/" + INSTAGRAM, "<span class='lab'>Instagram</span>@" + INSTAGRAM + " ↗")}
+      ${link(ART_SITE, "<span class='lab'>Art</span>leonie-manola-art.com ↗")}
     </div>
-    ${num(20, "contact")}
+    ${num(24, "Contact")}
   </div>`,
 
-  /* 21: back cover */
-  `<div class="pg pink back-page">
-    <h2>lolo</h2>
-    <div class="type">© 2026 Leonie Manola Liechti<br/>Zürich, Barcelona</div>
+  /* 25: back cover */
+  `<div class="pg photo back-page">
+    <img class="full" src="assets/img/rider.jpg" alt="A rider on a dapple grey horse at a canter" style="object-position:62% 50%" draggable="false" />
+    <h2 class="mast">LOLO</h2>
+    <div class="lab colo">© 2026 Leonie Manola Liechti<br/>Zürich, Barcelona</div>
   </div>`,
 ];
 
@@ -278,7 +312,7 @@ const PAGES = [
 PAGES.forEach((html, n) => {
   const t = document.createElement("template");
   t.innerHTML = html;
-  t.content.querySelectorAll(".cols p, .intro, .said p").forEach((p) => {
+  t.content.querySelectorAll(".cols p, .dek").forEach((p) => {
     [...p.childNodes].filter((c) => c.nodeType === 3 && c.data.trim()).forEach((c) => {
       const parts = c.data.match(/[^.!?]+(?:[.!?]+['’]?|$)\s*/g) || [c.data];
       c.replaceWith(...parts.flatMap((x) => {
@@ -291,4 +325,3 @@ PAGES.forEach((html, n) => {
   });
   PAGES[n] = t.innerHTML;
 });
-
